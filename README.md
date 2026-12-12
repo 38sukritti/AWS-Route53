@@ -115,7 +115,6 @@ ArcFront/
 │   ├── tsconfig.json
 │   ├── vitest.config.ts
 │   └── .env.example
-├── render.yaml
 ├── sample-bind-zone.zone
 └── README.md
 ```
@@ -248,22 +247,27 @@ npm run build
 ## 11. Deployment Instructions
 
 ### Backend on Render (with Persistent SQLite Disk)
-A `render.yaml` Blueprint and `backend/start.sh` are included.
-1. Connect the repository to Render as a Blueprint or Web Service (`rootDir: backend`).
-2. Attach a **Persistent Disk** mounted at `/var/data` (1 GB+) and set `DATABASE_URL=sqlite:////var/data/route53.db` so SQLite data survives deploys and restarts.
-3. Configure environment variables:
+`backend/start.sh` is included for production startup (`alembic upgrade head`, `python scripts/seed.py`, and `uvicorn`).
+1. Create a new **Web Service** on Render connected to this repository (`rootDir: backend`, Runtime: Python).
+2. Set Build Command to `pip install -r requirements.txt` and Start Command to `bash start.sh`, with Health Check Path `/api/health`.
+3. Attach a **Persistent Disk** mounted at `/var/data` (1 GB+) and set `DATABASE_URL=sqlite:////var/data/route53.db` so SQLite data survives deploys and restarts.
+4. Configure environment variables:
    - `ENVIRONMENT=production`
+   - `DEBUG=false`
    - `SECRET_KEY` (strong random secret)
-   - `CORS_ORIGINS=https://route53-clone-frontend.onrender.com`
+   - `CORS_ORIGINS=https://route53-clone-frontend.onrender.com` (match your frontend service URL)
    - `COOKIE_SECURE=true`
    - `COOKIE_SAMESITE=none` (required when frontend and backend run on separate subdomains)
-   - `SEED_DEMO_PASSWORD`
-4. Render runs `pip install -r requirements.txt` and `bash start.sh` (which runs `alembic upgrade head`, `python scripts/seed.py`, and starts `uvicorn`).
+   - `SEED_DEMO_EMAIL=admin@route53console.local`
+   - `SEED_DEMO_USERNAME=aws-admin`
+   - `SEED_DEMO_PASSWORD` (your chosen demo password)
 
 ### Frontend on Render
-1. Deploy as part of the same `render.yaml` Blueprint or create a new **Web Service** on Render (`rootDir: frontend`, runtime: Node).
+1. Create a second **Web Service** on Render connected to the same repository (`rootDir: frontend`, Runtime: Node).
 2. Set Build Command to `npm install && npm run build` and Start Command to `npm run start`.
-3. Set `NEXT_PUBLIC_API_URL` to your deployed Render backend URL (e.g., `https://route53-clone-backend.onrender.com`). Note: because `NEXT_PUBLIC_API_URL` is embedded at build time in Next.js, set it before triggering the frontend build.
+3. Set environment variables:
+   - `NODE_ENV=production`
+   - `NEXT_PUBLIC_API_URL=https://route53-clone-backend.onrender.com` (replace with your live backend Render URL; Next.js embeds this at build time, so set it before building).
 4. Once the frontend service is live, ensure the backend `CORS_ORIGINS` matches the exact frontend Render URL.
 
 ---
