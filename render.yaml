@@ -31,3 +31,15 @@ services:
         value: aws-admin
       - key: SEED_DEMO_PASSWORD
         sync: false
+
+  - type: web
+    name: route53-clone-frontend
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_URL
+        sync: false

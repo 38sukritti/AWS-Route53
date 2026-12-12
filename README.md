@@ -114,7 +114,6 @@ ArcFront/
 │   ├── tailwind.config.ts
 │   ├── tsconfig.json
 │   ├── vitest.config.ts
-│   ├── vercel.json
 │   └── .env.example
 ├── render.yaml
 ├── sample-bind-zone.zone
@@ -255,16 +254,17 @@ A `render.yaml` Blueprint and `backend/start.sh` are included.
 3. Configure environment variables:
    - `ENVIRONMENT=production`
    - `SECRET_KEY` (strong random secret)
-   - `CORS_ORIGINS=https://your-vercel-app.vercel.app`
+   - `CORS_ORIGINS=https://route53-clone-frontend.onrender.com`
    - `COOKIE_SECURE=true`
-   - `COOKIE_SAMESITE=none` (required when frontend and backend are on separate domains)
+   - `COOKIE_SAMESITE=none` (required when frontend and backend run on separate subdomains)
    - `SEED_DEMO_PASSWORD`
 4. Render runs `pip install -r requirements.txt` and `bash start.sh` (which runs `alembic upgrade head`, `python scripts/seed.py`, and starts `uvicorn`).
 
-### Frontend on Vercel
-1. Import the repository in Vercel with Root Directory set to `frontend`.
-2. Set `NEXT_PUBLIC_API_URL` to your deployed Render backend URL (e.g., `https://route53-clone-backend.onrender.com`).
-3. Deploy (`vercel.json` is preconfigured for Next.js).
+### Frontend on Render
+1. Deploy as part of the same `render.yaml` Blueprint or create a new **Web Service** on Render (`rootDir: frontend`, runtime: Node).
+2. Set Build Command to `npm install && npm run build` and Start Command to `npm run start`.
+3. Set `NEXT_PUBLIC_API_URL` to your deployed Render backend URL (e.g., `https://route53-clone-backend.onrender.com`). Note: because `NEXT_PUBLIC_API_URL` is embedded at build time in Next.js, set it before triggering the frontend build.
+4. Once the frontend service is live, ensure the backend `CORS_ORIGINS` matches the exact frontend Render URL.
 
 ---
 
@@ -272,4 +272,4 @@ A `render.yaml` Blueprint and `backend/start.sh` are included.
 
 - **Simulated DNS:** Creating or editing Hosted Zones and DNS Records does not configure real authoritative name servers, BIND daemons, or public internet DNS resolution.
 - **Placeholder Sections:** Dashboard displays real database metrics, while **Traffic Policies**, **Health Checks**, **Resolver**, and **Profiles** provide structured Coming Soon views as permitted by the specification.
-- **Cross-Origin Third-Party Cookies:** When deploying frontend and backend on different top-level domains (e.g., `vercel.app` and `onrender.com`), browsers with strict third-party cookie blocking may block `SameSite=None` cookies unless a custom domain/subdomain is shared (e.g., `app.yourdomain.com` and `api.yourdomain.com`).
+- **Cross-Origin Third-Party Cookies:** When deploying frontend and backend on separate `*.onrender.com` subdomains, browsers with strict third-party cookie blocking may block `SameSite=None` cookies unless a custom domain/subdomain is shared (e.g., `app.yourdomain.com` and `api.yourdomain.com`).
