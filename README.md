@@ -267,8 +267,7 @@ npm run build
 1. Create a second **Web Service** on Render connected to the same repository (`rootDir: frontend`, Runtime: Node).
 2. Set Build Command to `npm install && npm run build` and Start Command to `npm run start`.
 3. Set environment variables:
-   - `NODE_ENV=production`
-   - `NEXT_PUBLIC_API_URL=https://route53-clone-backend.onrender.com` (replace with your live backend Render URL; Next.js embeds this at build time, so set it before building).
+   - `NEXT_PUBLIC_API_URL=https://route53-clone-backend.onrender.com` (replace with your live backend Render URL; Next.js embeds this at build time, so set it before building. Do **not** set `NODE_ENV=production` before `npm install`, or use `npm install --include=dev && npm run build` so Tailwind/TypeScript build dependencies install cleanly).
 4. Once the frontend service is live, ensure the backend `CORS_ORIGINS` matches the exact frontend Render URL.
 
 ---
