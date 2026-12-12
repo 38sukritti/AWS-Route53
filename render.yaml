@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: route53-clone-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    healthCheckPath: /api/health
+    disk:
+      name: route53-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        value: sqlite:////var/data/route53.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SEED_DEMO_EMAIL
+        value: admin@route53console.local
+      - key: SEED_DEMO_USERNAME
+        value: aws-admin
+      - key: SEED_DEMO_PASSWORD
+        sync: false

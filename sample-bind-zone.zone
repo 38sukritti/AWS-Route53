@@ -1,0 +1,18 @@
+; Sample BIND Zone File for AWS Route 53 Clone Import
+; Note: Replace or match $ORIGIN to your hosted zone domain if importing into a different domain,
+; or use "@" / relative names below (relative hostnames automatically adapt to the selected Hosted Zone).
+$TTL 300
+
+@       3600    IN SOA  ns-101.awsdns-mock.net. hostmaster.awsdns-mock.com. 2026121201 7200 900 1209600 86400
+@       172800  IN NS   ns-101.awsdns-mock.net.
+@       172800  IN NS   ns-202.awsdns-mock.org.
+@       300     IN A    192.0.2.10
+app     300     IN A    192.0.2.20
+@       300     IN AAAA 2001:db8::10
+www     300     IN CNAME app.example.com.
+@       300     IN TXT  "v=spf1 include:amazonses.com ~all"
+@       3600    IN MX   10 mail1.example.com.
+@       3600    IN MX   20 mail2.example.com.
+10      300     IN PTR  web01.example.com.
+_sip._tcp 600   IN SRV  10 5 5060 sip.example.com.
+@       3600    IN CAA  0 issue "letsencrypt.org"
