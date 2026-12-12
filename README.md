@@ -252,6 +252,7 @@ npm run build
 2. Set Build Command to `pip install -r requirements.txt` and Start Command to `bash start.sh`, with Health Check Path `/api/health`.
 3. Attach a **Persistent Disk** mounted at `/var/data` (1 GB+) and set `DATABASE_URL=sqlite:////var/data/route53.db` so SQLite data survives deploys and restarts.
 4. Configure environment variables:
+   - `PYTHON_VERSION=3.12.8` (also pinned in `.python-version` so binary wheels install cleanly without compiling Rust crates)
    - `ENVIRONMENT=production`
    - `DEBUG=false`
    - `SECRET_KEY` (strong random secret)
