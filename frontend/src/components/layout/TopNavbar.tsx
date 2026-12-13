@@ -10,11 +10,13 @@ import {
   ChevronRight,
   Copy,
   HelpCircle,
+  Info,
   Keyboard,
   LayoutGrid,
   LogOut,
   Moon,
   PanelLeft,
+  PanelRight,
   Search,
   Server,
   Settings,
@@ -28,6 +30,7 @@ import { useTheme } from "@/context/ThemeContext";
 import { useToast } from "@/context/ToastContext";
 
 interface TopNavbarProps {
+  isSidebarOpen?: boolean;
   onToggleSidebar: () => void;
   onToggleCloudShell: () => void;
   onOpenShortcuts: () => void;
@@ -50,7 +53,29 @@ const MOCK_REGIONS = [
   { code: "ap-south-1", label: "Asia Pacific (Mumbai) ap-south-1" },
 ];
 
+const BREADCRUMB_MAP: Record<string, string[]> = {
+  "/hosted-zones": ["Hosted zones"],
+  "/dns-records": ["DNS records"],
+  "/health-checks": ["Health checks"],
+  "/profiles": ["Profiles"],
+  "/domains": ["Registered domains"],
+  "/domains/requests": ["Domains", "Requests"],
+  "/resolver": ["Resolver"],
+  "/resolver/vpcs": ["Resolver", "VPCs"],
+  "/resolver/inbound-endpoints": ["Resolver", "Inbound endpoints"],
+  "/resolver/outbound-endpoints": ["Resolver", "Outbound endpoints"],
+  "/resolver/rules": ["Resolver", "Rules"],
+  "/resolver/query-logging": ["Resolver", "Query logging"],
+  "/resolver/outposts": ["Resolver", "Outposts"],
+  "/global-resolver/resolvers": ["Global Resolver", "Global resolvers"],
+  "/global-resolver/shared-views": ["Global Resolver", "Shared DNS views"],
+  "/ip-routing/cidr-collections": ["IP-based routing", "CIDR collections"],
+  "/traffic-policies": ["Traffic policies"],
+  "/traffic-policies/records": ["Traffic flow", "Policy records"],
+};
+
 export function TopNavbar({
+  isSidebarOpen = true,
   onToggleSidebar,
   onToggleCloudShell,
   onOpenShortcuts,
@@ -468,14 +493,19 @@ export function TopNavbar({
 
       {/* Secondary Console Sub-bar matching AWS Route 53 Breadcrumb Strip */}
       <div className="h-9 bg-white dark:bg-[#161d26] border-b border-[#d5dbdb] dark:border-[#2a3644] px-3 sm:px-4 flex items-center justify-between text-xs text-[#545b64] dark:text-[#aab7b8]">
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={onToggleSidebar}
             aria-label="Toggle navigation sidebar"
-            className="p-1 text-[#414d5c] dark:text-[#aab7b8] hover:text-[#16191f] dark:hover:text-white hover:bg-[#f2f3f3] dark:hover:bg-[#232f3e] rounded-[4px]"
+            title={isSidebarOpen ? "Collapse navigation" : "Expand navigation"}
+            className={`h-6 w-6 inline-flex items-center justify-center rounded-[4px] transition-colors ${
+              isSidebarOpen
+                ? "bg-[#0972d3] text-white hover:bg-[#0353a4]"
+                : "text-[#414d5c] dark:text-[#aab7b8] hover:text-[#16191f] dark:hover:text-white hover:bg-[#f2f3f3] dark:hover:bg-[#232f3e]"
+            }`}
           >
-            <PanelLeft className="h-4 w-4" />
+            <PanelLeft className="h-3.5 w-3.5" />
           </button>
           <nav aria-label="Console breadcrumb" className="flex items-center gap-1.5 min-w-0 truncate">
             <Link href="/dashboard" className="text-[#0972d3] dark:text-[#539fe5] hover:underline font-medium">
@@ -483,9 +513,9 @@ export function TopNavbar({
             </Link>
             {pathname !== "/dashboard" && (
               <>
-                <ChevronRight className="h-3.5 w-3.5 text-[#879596] shrink-0" />
                 {pathname.startsWith("/hosted-zones/") ? (
                   <>
+                    <ChevronRight className="h-3.5 w-3.5 text-[#879596] shrink-0" />
                     <Link href="/hosted-zones" className="text-[#0972d3] dark:text-[#539fe5] hover:underline font-medium">
                       Hosted zones
                     </Link>
@@ -497,33 +527,44 @@ export function TopNavbar({
                     </span>
                   </>
                 ) : (
-                  <span className="font-semibold text-[#16191f] dark:text-white truncate">
-                    {pathname === "/hosted-zones"
-                      ? "Hosted zones"
-                      : pathname === "/dns-records"
-                      ? "DNS records"
-                      : pathname === "/traffic-policies"
-                      ? "Traffic policies"
-                      : pathname === "/health-checks"
-                      ? "Health checks"
-                      : pathname === "/resolver"
-                      ? "Resolver"
-                      : pathname === "/profiles"
-                      ? "Profiles"
-                      : "Console"}
-                  </span>
+                  (BREADCRUMB_MAP[pathname] || ["Console"]).map((segment, index, arr) => (
+                    <React.Fragment key={segment}>
+                      <ChevronRight className="h-3.5 w-3.5 text-[#879596] shrink-0" />
+                      <span
+                        className={
+                          index === arr.length - 1
+                            ? "font-semibold text-[#16191f] dark:text-white truncate"
+                            : "text-[#545b64] dark:text-[#aab7b8] truncate"
+                        }
+                      >
+                        {segment}
+                      </span>
+                    </React.Fragment>
+                  ))
                 )}
               </>
             )}
           </nav>
         </div>
-        <div className="flex items-center gap-3 shrink-0">
-          <Link href="/hosted-zones" className="text-[#0972d3] dark:text-[#539fe5] hover:underline font-medium hidden sm:inline">
-            Hosted zones
-          </Link>
-          <Link href="/hosted-zones/create" className="text-[#0972d3] dark:text-[#539fe5] hover:underline font-medium hidden md:inline">
-            Create hosted zone
-          </Link>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenShortcuts}
+            aria-label="Console shortcuts and info"
+            title="Keyboard shortcuts (?)"
+            className="p-1.5 text-[#414d5c] dark:text-[#aab7b8] hover:text-[#16191f] dark:hover:text-white hover:bg-[#f2f3f3] dark:hover:bg-[#232f3e] rounded-[4px]"
+          >
+            <Info className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={onToggleCloudShell}
+            aria-label="Toggle CloudShell drawer"
+            title="Open CloudShell drawer (Alt+C)"
+            className="p-1.5 text-[#414d5c] dark:text-[#aab7b8] hover:text-[#16191f] dark:hover:text-white hover:bg-[#f2f3f3] dark:hover:bg-[#232f3e] rounded-[4px]"
+          >
+            <PanelRight className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </div>

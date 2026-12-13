@@ -50,6 +50,7 @@ export function AppLayout({
       {/* Full-width Fixed Top Navbar matching AWS Console */}
       <div className="shrink-0 w-full z-40">
         <TopNavbar
+          isSidebarOpen={sidebarOpen}
           onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
           onToggleCloudShell={() => setCloudShellOpen((prev) => !prev)}
           onOpenShortcuts={() => setShortcutsOpen(true)}

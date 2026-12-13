@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
+  Download,
   Edit3,
   Eye,
   ExternalLink,
@@ -15,6 +16,7 @@ import {
   ShieldCheck,
   Trash2,
   Unlock,
+  X,
 } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -197,6 +199,30 @@ export default function RegisteredDomainsPage() {
     }
   };
 
+  const handleDownloadBillingReport = () => {
+    const headers = ["Domain ID", "Domain Name", "Status", "Years", "Auto Renew", "Transfer Lock", "Expires At"];
+    const rows = items.map((d) => [
+      d.domain_id,
+      d.domain_name,
+      d.status,
+      String(d.registration_years),
+      String(d.auto_renew),
+      String(d.transfer_lock),
+      d.expires_at,
+    ]);
+    const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "route53-simulated-domains-report.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast({ title: "Billing report exported", message: "Downloaded simulated CSV summary", variant: "success" });
+  };
+
   return (
     <AppLayout>
       <Breadcrumbs
@@ -209,26 +235,38 @@ export default function RegisteredDomainsPage() {
 
       <div className="space-y-4">
         {!bannerDismissed && (
-          <div className="px-4 py-3 bg-[#f2f8fd] dark:bg-[#132436] border border-[#0972d3]/40 rounded-[6px] flex items-start justify-between gap-3 text-xs">
-            <div className="flex items-start gap-2.5">
+          <div className="px-4 py-3 bg-[#f2f8fd] dark:bg-[#132436] border border-[#0972d3]/40 rounded-[6px] flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex items-start gap-2.5 min-w-0 flex-1">
               <Info className="h-4 w-4 text-[#0972d3] dark:text-[#539fe5] shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-[#16191f] dark:text-white">
-                  Simulated Route 53 Domain Registration
+                  Premium domains now available in Amazon Route 53 (Simulated)
                 </p>
                 <p className="text-[#545b64] dark:text-[#aab7b8] mt-0.5">
-                  Register and manage simulated domains backed by FastAPI + SQLite. No real ICANN purchases or billing occur. You can automatically provision a linked Hosted Zone during registration.
+                  You can register, manage, and renew simulated domains persisted in SQLite. Search or register a domain to get started.
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setBannerDismissed(true)}
-              aria-label="Dismiss notice"
-              className="text-xs font-semibold text-[#545b64] hover:text-[#16191f] dark:hover:text-white shrink-0"
-            >
-              Dismiss
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  setCreateError(null);
+                  setIsRegisterOpen(true);
+                }}
+              >
+                Search for a premium domain
+              </Button>
+              <button
+                type="button"
+                onClick={() => setBannerDismissed(true)}
+                aria-label="Dismiss notice"
+                className="p-1 text-[#545b64] hover:text-[#16191f] dark:hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         )}
 
@@ -253,37 +291,46 @@ export default function RegisteredDomainsPage() {
               <Button
                 variant="secondary"
                 size="md"
+                onClick={handleDownloadBillingReport}
+                leftIcon={<Download className="h-3.5 w-3.5" />}
+              >
+                Download billing report
+              </Button>
+              <Button
+                variant="secondary"
+                size="md"
                 onClick={fetchDomains}
                 leftIcon={<RefreshCw className="h-3.5 w-3.5" />}
                 aria-label="Refresh domains"
               >
                 Refresh
               </Button>
-              <Button
-                variant="secondary"
-                size="md"
-                disabled={!selectedDomain}
-                onClick={() => selectedDomain && setViewingDomain(selectedDomain)}
-                leftIcon={<Eye className="h-3.5 w-3.5" />}
-              >
-                View details
-              </Button>
-              <Button
-                variant="secondary"
-                size="md"
-                disabled={!selectedDomain}
-                onClick={() => selectedDomain && openEditModal(selectedDomain)}
-              >
-                Edit
-              </Button>
-              <Button
-                variant="danger"
-                size="md"
-                disabled={!selectedDomain}
-                onClick={() => selectedDomain && setDeletingDomain(selectedDomain)}
-              >
-                Delete
-              </Button>
+              {selectedDomain && (
+                <>
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={() => setViewingDomain(selectedDomain)}
+                    leftIcon={<Eye className="h-3.5 w-3.5" />}
+                  >
+                    View details
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={() => openEditModal(selectedDomain)}
+                  >
+                    Edit
+                  </Button>
+                  <Button
+                    variant="danger"
+                    size="md"
+                    onClick={() => setDeletingDomain(selectedDomain)}
+                  >
+                    Delete
+                  </Button>
+                </>
+              )}
               <Button
                 variant="primary"
                 size="md"
