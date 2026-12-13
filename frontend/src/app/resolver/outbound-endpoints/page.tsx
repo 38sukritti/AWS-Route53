@@ -17,7 +17,7 @@ export default function OutboundEndpointsPage() {
         "Resolver Endpoint Type",
         "Transmission protocols",
       ]}
-      infoText="Outbound endpoints work together with Resolver forwarding rules to route queries from Amazon VPCs to on-premises DNS servers (simulated section)."
+      infoText="Outbound endpoints work together with Resolver forwarding rules to route queries from Amazon VPCs to on-premises DNS servers."
     />
   );
 }

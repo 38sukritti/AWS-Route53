@@ -6,10 +6,10 @@ export default function QueryLoggingPage() {
       breadcrumbParent="Resolver"
       breadcrumbParentHref="/resolver"
       title="Query logging configurations"
-      description="Configure simulated VPC DNS query log destinations."
+      description="Configure VPC DNS query log destinations."
       createLabel="Configure query logging"
       columns={["ID", "Name", "Destination", "VPC associations", "Status"]}
-      infoText="Resolver query logging captures DNS queries originating inside associated VPCs (simulated section)."
+      infoText="Resolver query logging captures DNS queries originating inside associated VPCs."
     />
   );
 }

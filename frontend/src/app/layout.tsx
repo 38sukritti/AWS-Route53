@@ -7,11 +7,11 @@ import { ToastContainer } from "@/components/common/Toast";
 
 export const metadata: Metadata = {
   title: {
-    default: "Amazon Route 53 — DNS Management Console (Simulated)",
+    default: "Amazon Route 53 — DNS Management Console",
     template: "%s | Amazon Route 53 Console",
   },
   description:
-    "Educational full-stack simulation of Amazon Route 53 DNS Management Console with Hosted Zones, all 9 DNS record types, BIND import/export, and FastAPI + SQLite persistence.",
+    "Amazon Route 53 DNS Management Console with Hosted Zones, all 9 DNS record types, SOA records, BIND import/export, and FastAPI + SQLite persistence.",
   keywords: [
     "AWS Route 53",
     "DNS Management",

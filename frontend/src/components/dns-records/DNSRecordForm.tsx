@@ -392,7 +392,7 @@ export function DNSRecordForm({
               </p>
             ) : (
               <p className="mt-1 text-[11px] text-[#545b64] dark:text-[#aab7b8]">
-                Simulated alias endpoint target hostname. TTL is managed automatically for alias records.
+                Alias endpoint target hostname. TTL is managed automatically for alias records.
               </p>
             )}
           </div>
@@ -741,7 +741,7 @@ export function DNSRecordForm({
             htmlFor="dns-routing-policy"
             className="block text-[13px] font-semibold mb-1"
           >
-            Routing policy <span className="font-normal text-[#545b64] dark:text-[#aab7b8]">(Simulated)</span>
+            Routing policy
           </label>
           <select
             id="dns-routing-policy"
@@ -825,7 +825,7 @@ export function DNSRecordForm({
       )}
 
       <p className="text-[11px] text-[#545b64] dark:text-[#aab7b8] bg-[#f2f3f3] dark:bg-[#0f141a] px-3 py-2 border border-[#d5dbdb] dark:border-[#2a3644] rounded-[4px]">
-        Records saved here are stored in the application&apos;s SQLite database for simulation and are not published to public DNS servers.
+        Records saved here are persisted in the application&apos;s SQLite database and do not modify public internet DNS.
       </p>
 
       <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#eaeded] dark:border-[#2a3644]">

@@ -41,7 +41,7 @@ const BENEFITS_ACCORDION: AccordionItem[] = [
   {
     id: "benefit-scale",
     title: "Route end users to your site reliably with globally-dispersed Domain Name System (DNS) servers and automatic scaling.",
-    body: "Organize Public and Private Hosted Zones with unique Z0-prefixed identifiers and simulated authoritative NS and SOA apex records created automatically for every new domain container.",
+    body: "Organize Public and Private Hosted Zones with unique Z0-prefixed identifiers and authoritative NS and SOA apex records created automatically for every new domain container.",
     href: "/hosted-zones",
     linkLabel: "Explore Hosted Zones",
   },
@@ -50,7 +50,7 @@ const BENEFITS_ACCORDION: AccordionItem[] = [
     title: "Set up your DNS routing in minutes with domain management and structured record-set tooling.",
     body: "Create and edit A, AAAA, CNAME, TXT, MX, NS, PTR, SRV, CAA, and SOA records using type-specific form validation, TTL presets, Alias targets, Differentiators, and Record Protection.",
     href: "/signup",
-    linkLabel: "Create Simulation Account",
+    linkLabel: "Create Account",
   },
   {
     id: "benefit-bind",
@@ -62,7 +62,7 @@ const BENEFITS_ACCORDION: AccordionItem[] = [
   {
     id: "benefit-isolation",
     title: "Isolate workloads safely with Argon2 password hashing and HTTP-only session controls.",
-    body: "Every user account receives an isolated 12-digit simulated AWS Account ID and strict per-user ownership checks enforced across all FastAPI endpoints.",
+    body: "Every user account receives an isolated 12-digit AWS Account ID and strict per-user ownership checks enforced across all FastAPI endpoints.",
   },
 ];
 
@@ -70,7 +70,7 @@ const USE_CASES_ACCORDION: AccordionItem[] = [
   {
     id: "use-global",
     title: "Manage network traffic globally",
-    body: "Model Simple, Weighted, Latency, Failover, and Geolocation routing policies across record sets, complete with Differentiator IDs and simulated Health check associations.",
+    body: "Model Simple, Weighted, Latency, Failover, and Geolocation routing policies across record sets, complete with Differentiator IDs and Health check associations.",
   },
   {
     id: "use-ha",
@@ -80,7 +80,7 @@ const USE_CASES_ACCORDION: AccordionItem[] = [
   {
     id: "use-private",
     title: "Run split-horizon private VPC DNS",
-    body: "Create Private Hosted Zones associated with simulated VPC IDs and AWS regions for internal microservices such as db.internal.corp.local.",
+    body: "Create Private Hosted Zones associated with VPC IDs and AWS regions for internal microservices such as db.internal.corp.local.",
   },
   {
     id: "use-ops",
@@ -93,7 +93,7 @@ const FAQ_ACCORDION: AccordionItem[] = [
   {
     id: "faq-real-dns",
     title: "Does this application publish real DNS records to the public internet?",
-    body: "No. This application is an independent educational simulation of the AWS Route 53 management console. All hosted zones and DNS records persist in a local SQLite database via FastAPI rather than propagating to public DNS resolvers.",
+    body: "No. Hosted zones and DNS records in this workspace persist locally in a SQLite database via FastAPI without modifying public internet DNS.",
   },
   {
     id: "faq-record-types",
@@ -151,7 +151,7 @@ export default function PublicLandingPage() {
       <div className="bg-[#16191f] text-[#d5dbdb] text-[12px] border-b border-[#2a3644]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-4">
           <span className="text-[11px] text-[#aab7b8] truncate">
-            Educational Simulation · Amazon Route 53 Clone (Next.js + FastAPI + SQLite)
+            Amazon Web Services · Amazon Route 53 Cloud DNS Service
           </span>
           <div className="flex items-center gap-4 shrink-0">
             <span className="hidden sm:inline-flex items-center gap-1 text-[#d5dbdb]">
@@ -462,10 +462,10 @@ export default function PublicLandingPage() {
           </div>
           <div className="lg:col-span-7 text-[13px] text-[#3b414a] dark:text-[#d5dbdb] leading-relaxed space-y-4">
             <p>
-              Amazon Route 53 provides a simulated cloud <a href="#products" className="underline text-[#0972d3] dark:text-[#539fe5]">Domain Name System (DNS)</a> control plane. Developers and administrators use Hosted Zones to translate readable names like <code className="font-mono">example.com</code> into IPv4/IPv6 addresses and service targets such as <code className="font-mono">192.0.2.1</code> across all nine standard record types and <code className="font-mono">SOA</code>.
+              Amazon Route 53 provides a highly available <a href="#products" className="underline text-[#0972d3] dark:text-[#539fe5]">Domain Name System (DNS)</a> control plane. Developers and administrators use Hosted Zones to translate readable names like <code className="font-mono">example.com</code> into IPv4/IPv6 addresses and service targets such as <code className="font-mono">192.0.2.1</code> across all nine standard record types and <code className="font-mono">SOA</code>.
             </p>
             <p>
-              In this full-stack simulation, every Hosted Zone, record set, routing policy, Alias target, Health check identifier, and deletion-protection setting persists transactionally in SQLite via a Python FastAPI backend with isolated per-user authorization.
+              Every Hosted Zone, record set, routing policy, Alias target, Health check identifier, and deletion-protection setting persists transactionally in SQLite via a Python FastAPI backend with isolated per-user authorization.
             </p>
           </div>
         </div>
@@ -554,12 +554,12 @@ export default function PublicLandingPage() {
             {
               icon: <DnsZoneIcon className="h-6 w-6" />,
               title: "Public Hosted Zones",
-              desc: "Internet-facing domains with simulated delegated NS & SOA records and public routing.",
+              desc: "Internet-facing domains with delegated NS & SOA records and public routing.",
             },
             {
               icon: <AccessShieldIcon className="h-6 w-6" />,
               title: "Private VPC Zones",
-              desc: "Internal domain resolution scoped with simulated VPC IDs and AWS regions.",
+              desc: "Internal domain resolution scoped with VPC IDs and AWS regions.",
             },
             {
               icon: <DnsRecordsIcon className="h-6 w-6" />,
@@ -624,7 +624,7 @@ export default function PublicLandingPage() {
         </div>
       </section>
 
-      {/* Informational / Simulated Pricing */}
+      {/* Informational Pricing */}
       <section id="pricing" className="bg-[#fafafa] dark:bg-[#121820] border-b border-[#d5dbdb] dark:border-[#2a3644]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
@@ -635,7 +635,7 @@ export default function PublicLandingPage() {
               </p>
             </div>
             <span className="px-2.5 py-1 text-xs font-semibold rounded-[4px] bg-[#fffaf0] dark:bg-[#2a2110] text-[#8d6605] dark:text-[#ffbd4a] border border-[#8d6605]/30">
-              Simulated / Informational Pricing
+              Informational Reference Pricing
             </span>
           </div>
 
@@ -646,7 +646,7 @@ export default function PublicLandingPage() {
                 $0.50 <span className="text-xs font-normal text-[#545b64] dark:text-[#aab7b8]">/ zone / month (reference)</span>
               </p>
               <p className="text-[#545b64] dark:text-[#aab7b8]">
-                Free to create and manage Public and Private Hosted Zones inside this local simulation.
+                Free to create and manage Public and Private Hosted Zones inside this workspace.
               </p>
             </div>
             <div className="p-5 bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] space-y-2">
@@ -659,9 +659,9 @@ export default function PublicLandingPage() {
               </p>
             </div>
             <div className="p-5 bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] space-y-2">
-              <p className="font-bold text-sm">Educational Console</p>
+              <p className="font-bold text-sm">Console Workspace</p>
               <p className="text-2xl font-bold text-[#037f0c] dark:text-[#4ade80]">
-                $0.00 <span className="text-xs font-normal text-[#545b64] dark:text-[#aab7b8]">/ local simulation</span>
+                $0.00 <span className="text-xs font-normal text-[#545b64] dark:text-[#aab7b8]">/ always free</span>
               </p>
               <p className="text-[#545b64] dark:text-[#aab7b8]">
                 Includes all 9 required DNS record types, SOA records, BIND import preview, and bulk actions.
@@ -738,7 +738,7 @@ export default function PublicLandingPage() {
           <div id="support" className="bg-[#fafafa] dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] p-6 space-y-3">
             <h3 className="text-base font-bold">Ready to launch your DNS console?</h3>
             <p className="text-xs text-[#545b64] dark:text-[#aab7b8]">
-              Sign in with the demo account or create an isolated simulation account in seconds.
+              Sign in with the demo account or create an isolated account in seconds.
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
               <Link href="/signup">
@@ -763,7 +763,7 @@ export default function PublicLandingPage() {
               href={isAuthenticated ? "/dashboard" : "/signup"}
               className="inline-flex items-center justify-center px-5 py-2 text-xs font-bold rounded-[6px] bg-white text-[#16191f] hover:bg-[#eaeded] transition-colors"
             >
-              Create a simulated Route 53 account
+              Create a Route 53 console account
             </Link>
             <a
               href="#top"
@@ -823,7 +823,7 @@ export default function PublicLandingPage() {
             <div className="flex items-center gap-3">
               <AwsLogo theme="light" className="h-5" />
               <span>
-                Independent educational full-stack simulation inspired by Amazon Route 53 — not an official AWS service.
+                Amazon Route 53 DNS Management Console — Next.js, FastAPI, and SQLite.
               </span>
             </div>
             <span>Next.js · FastAPI · SQLite</span>

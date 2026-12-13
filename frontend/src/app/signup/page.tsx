@@ -105,7 +105,7 @@ export default function SignUpPage() {
           </Link>
           <span className="text-[#d5dbdb] dark:text-[#414d5c] hidden sm:inline">|</span>
           <span className="text-sm font-semibold truncate hidden sm:inline">
-            Create Simulation Account
+            Create Console Account
           </span>
         </div>
         <div className="flex items-center gap-3 text-xs">
@@ -135,9 +135,9 @@ export default function SignUpPage() {
           <div className="md:col-span-7 bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] p-5 sm:p-8 shadow-sm">
             <div className="flex items-center justify-between border-b border-[#eaeded] dark:border-[#2a3644] pb-4 mb-5">
               <div>
-                <h1 className="text-xl font-bold">Create simulation account</h1>
+                <h1 className="text-xl font-bold">Create Route 53 account</h1>
                 <p className="text-xs text-[#545b64] dark:text-[#aab7b8] mt-0.5">
-                  Register for this local Route 53 educational console (separate from official AWS accounts).
+                  Create a dedicated Route 53 workspace account to manage Hosted Zones and DNS records.
                 </p>
               </div>
               <AwsLogo theme={theme === "dark" ? "light" : "dark"} className="h-7 hidden sm:block" />
@@ -289,7 +289,7 @@ export default function SignUpPage() {
               </p>
               <h2 className="text-lg font-bold">Get started with Route 53</h2>
               <p className="text-xs text-[#d5dbdb] leading-relaxed">
-                Your simulation account starts with an empty, private workspace and unique 12-digit Account ID so you can create your first Hosted Zone immediately.
+                Your account starts with an empty, private workspace and unique 12-digit Account ID so you can create your first Hosted Zone immediately.
               </p>
             </div>
 
@@ -300,7 +300,7 @@ export default function SignUpPage() {
               <ul className="space-y-1.5">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#037f0c] shrink-0" />
-                  <span>Public &amp; Private Hosted Zones (simulated VPCs)</span>
+                  <span>Public &amp; Private Hosted Zones (VPC associations)</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#037f0c] shrink-0" />

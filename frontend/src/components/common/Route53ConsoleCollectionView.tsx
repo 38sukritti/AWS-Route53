@@ -57,7 +57,7 @@ export function Route53ConsoleCollectionView({
               <Info className="h-4 w-4 text-[#0972d3] dark:text-[#539fe5] shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-[#16191f] dark:text-white">
-                  You are signed in to the following Region: us-east-1 (N. Virginia) · Simulated Mode
+                  You are signed in to the following Region: us-east-1 (N. Virginia)
                 </p>
                 <p className="text-[#545b64] dark:text-[#aab7b8] mt-0.5">
                   {description} To switch Regions, use the Region selector in the upper-right navbar.
@@ -174,7 +174,7 @@ export function Route53ConsoleCollectionView({
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
         title={createLabel}
-        subtitle="Simulated AWS Route 53 Section"
+        subtitle="Route 53 Console Preview"
         maxWidthClass="max-w-md"
       >
         <div className="space-y-4 text-xs">

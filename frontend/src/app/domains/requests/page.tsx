@@ -46,7 +46,7 @@ export default function DomainRequestsPage() {
           <div>
             <h1 className="text-lg font-bold">Domain registration requests ({domains.length})</h1>
             <p className="text-xs text-[#545b64] dark:text-[#aab7b8] mt-0.5">
-              Simulated domain registration and renewal operations tracked in your account.
+              Domain registration and renewal operations tracked in your account.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -89,7 +89,7 @@ export default function DomainRequestsPage() {
                       {dom.status === "Renewed" ? "Domain renewal" : "Domain registration"}
                     </td>
                     <td className="px-4 py-2.5 text-xs text-[#037f0c] dark:text-[#4ade80] font-medium">
-                      Successful (Simulated)
+                      Successful
                     </td>
                     <td className="px-4 py-2.5 text-xs text-[#545b64] dark:text-[#aab7b8]">
                       {formatUtcTimestamp(dom.updated_at)}

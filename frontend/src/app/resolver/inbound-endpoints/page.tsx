@@ -18,7 +18,7 @@ export default function InboundEndpointsPage() {
         "Endpoint Category",
         "Transmission protocols",
       ]}
-      infoText="Inbound endpoints allow DNS queries from your on-premises network to reach Route 53 Resolver. This section mirrors the official Route 53 Resolver table layout in simulation mode."
+      infoText="Inbound endpoints allow DNS queries from your on-premises network to reach Route 53 Resolver."
     />
   );
 }

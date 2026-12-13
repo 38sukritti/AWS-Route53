@@ -98,7 +98,7 @@ function LoginFormContent() {
     try {
       const res = await authService.forgotPassword(forgotEmail.trim());
       setForgotResult(res);
-      showToast({ title: "Simulated reset checked", message: res.message, variant: "info" });
+      showToast({ title: "Recovery workflow checked", message: res.message, variant: "info" });
     } catch (err) {
       const msg = err instanceof ApiError ? err.message : "Enter a valid email address";
       showToast({ title: "Validation error", message: msg, variant: "error" });
@@ -148,7 +148,7 @@ function LoginFormContent() {
               <div>
                 <h1 className="text-xl font-bold">Sign in</h1>
                 <p className="text-xs text-[#545b64] dark:text-[#aab7b8] mt-0.5">
-                  Sign in to your local Route 53 simulation account (not an official AWS account).
+                  Sign in to manage Hosted Zones and DNS records in the Route 53 Console.
                 </p>
               </div>
               <AwsLogo theme={theme === "dark" ? "light" : "dark"} className="h-7 hidden sm:block" />
@@ -245,13 +245,13 @@ function LoginFormContent() {
             </form>
 
             <div className="mt-5 pt-4 border-t border-[#eaeded] dark:border-[#2a3644] flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-[#545b64] dark:text-[#aab7b8]">New to this simulation?</span>
+              <span className="text-[#545b64] dark:text-[#aab7b8]">New to Amazon Route 53?</span>
               <Link
                 href="/signup"
                 className="inline-flex items-center gap-1.5 font-semibold text-[#0972d3] dark:text-[#539fe5] hover:underline"
               >
                 <UserPlus className="h-3.5 w-3.5" />
-                Create a new simulation account
+                Create a new AWS console account
               </Link>
             </div>
           </div>
@@ -270,12 +270,12 @@ function LoginFormContent() {
             <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] p-5 space-y-3 text-xs text-[#545b64] dark:text-[#aab7b8]">
               <div className="flex items-center gap-2 text-[13px] font-bold text-[#16191f] dark:text-white">
                 <ShieldCheck className="h-4 w-4 text-[#0972d3] dark:text-[#539fe5]" />
-                <span>Educational Simulation Notice</span>
+                <span>Isolated Workspace Notice</span>
               </div>
               <div className="flex items-start gap-2">
                 <Lock className="h-3.5 w-3.5 shrink-0 mt-0.5" />
                 <span>
-                  Accounts created here belong strictly to this local SQLite simulation and are not connected to real AWS IAM.
+                  Accounts created here authenticate against this application&apos;s SQLite database with Argon2 password hashing and HTTP-only session cookies.
                 </span>
               </div>
             </div>
@@ -286,15 +286,15 @@ function LoginFormContent() {
       <Modal
         isOpen={isForgotOpen}
         onClose={() => setIsForgotOpen(false)}
-        title="Password recovery (Simulated)"
-        subtitle="Educational console reset simulation"
+        title="Password recovery"
+        subtitle="Account recovery check"
         maxWidthClass="max-w-md"
       >
         <form onSubmit={handleForgotSubmit} className="space-y-4">
           <div className="flex items-start gap-2.5 p-3 bg-[#f2f8fd] dark:bg-[#1c2632] border border-[#0972d3]/30 rounded-[4px] text-xs">
             <KeyRound className="h-4 w-4 text-[#0972d3] dark:text-[#539fe5] shrink-0 mt-0.5" />
             <span>
-              Enter the email address associated with your local simulation account to check the simulated recovery workflow.
+              Enter the email address associated with your account to verify the recovery workflow.
             </span>
           </div>
 
@@ -319,7 +319,7 @@ function LoginFormContent() {
               Close
             </Button>
             <Button type="submit" variant="primary" isLoading={forgotLoading}>
-              Request simulated reset
+              Verify account email
             </Button>
           </div>
         </form>

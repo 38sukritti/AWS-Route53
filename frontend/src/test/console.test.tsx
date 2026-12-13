@@ -33,7 +33,7 @@ function renderWithProviders(ui: React.ReactElement) {
 const sampleZones: HostedZone[] = [
   {
     zone_id: "Z0123456789ABCDEF",
-    domain_name: "arcfront-cloud.com",
+    domain_name: "example-cloud.com",
     description: "Production zone",
     zone_type: "PUBLIC",
     vpc_id: null,
@@ -59,7 +59,7 @@ const sampleRecords: DnsRecord[] = [
   {
     record_id: "rec_1",
     zone_id: "Z0123456789ABCDEF",
-    record_name: "arcfront-cloud.com",
+    record_name: "example-cloud.com",
     record_type: "A",
     ttl: 300,
     record_values: [{ value: "52.94.236.248" }],
@@ -78,7 +78,7 @@ const sampleRecords: DnsRecord[] = [
   {
     record_id: "rec_2",
     zone_id: "Z0123456789ABCDEF",
-    record_name: "arcfront-cloud.com",
+    record_name: "example-cloud.com",
     record_type: "SOA",
     ttl: 900,
     record_values: [
@@ -143,7 +143,7 @@ describe("AWS Route 53 Console Components", () => {
     const user = userEvent.setup();
     renderWithProviders(<PublicLandingPage />);
     expect(screen.getByRole("heading", { level: 1, name: /amazon route 53/i })).toBeInTheDocument();
-    expect(screen.getByText(/simulated \/ informational pricing/i)).toBeInTheDocument();
+    expect(screen.getByText(/informational reference pricing/i)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /sign in/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: /create account/i }).length).toBeGreaterThan(0);
 
@@ -211,13 +211,13 @@ describe("AWS Route 53 Console Components", () => {
       />
     );
 
-    expect(screen.getByText("arcfront-cloud.com")).toBeInTheDocument();
+    expect(screen.getByText("example-cloud.com")).toBeInTheDocument();
     expect(screen.getAllByText("Standard").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Route 53").length).toBeGreaterThan(0);
     await user.selectOptions(screen.getByLabelText(/filter by zone type/i), "PRIVATE");
     expect(onUpdateParams).toHaveBeenCalledWith({ zone_type: "PRIVATE" });
 
-    await user.click(screen.getByRole("checkbox", { name: /select arcfront-cloud.com/i }));
+    await user.click(screen.getByRole("checkbox", { name: /select example-cloud.com/i }));
     await user.click(screen.getByRole("button", { name: /delete selected \(1\)/i }));
     expect(onBulkDelete).toHaveBeenCalledWith(["Z0123456789ABCDEF"]);
 
@@ -230,7 +230,7 @@ describe("AWS Route 53 Console Components", () => {
     const onSubmit = vi.fn().mockResolvedValue(undefined);
 
     renderWithProviders(
-      <DNSRecordForm zoneDomain="arcfront-cloud.com" onSubmit={onSubmit} onCancel={vi.fn()} />
+      <DNSRecordForm zoneDomain="example-cloud.com" onSubmit={onSubmit} onCancel={vi.fn()} />
     );
 
     await user.type(screen.getByLabelText(/record value 1/i), "999.0.0.1");
@@ -288,7 +288,7 @@ describe("AWS Route 53 Console Components", () => {
           isOpen={true}
           onClose={vi.fn()}
           zoneId="Z0123456789ABCDEF"
-          zoneDomain="arcfront-cloud.com"
+          zoneDomain="example-cloud.com"
           onImported={vi.fn()}
         />
         <ConfirmDialog
@@ -297,7 +297,7 @@ describe("AWS Route 53 Console Components", () => {
           onConfirm={onConfirm}
           title="Delete hosted zone"
           description="Confirm removal"
-          targetName="arcfront-cloud.com"
+          targetName="example-cloud.com"
           confirmLabel="Delete hosted zone"
         />
       </>
@@ -309,11 +309,11 @@ describe("AWS Route 53 Console Components", () => {
     expect(screen.getByText("hc-0123456789abcdef0")).toBeInTheDocument();
     expect(screen.getByText("Protected")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("checkbox", { name: /select arcfront-cloud\.com \(A\)/i }));
+    await user.click(screen.getByRole("checkbox", { name: /select example-cloud\.com \(A\)/i }));
     await user.click(screen.getByRole("button", { name: /^manage record protection$/i }));
     expect(onManageProtection).toHaveBeenCalledWith(sampleRecords[0]);
 
-    await user.click(screen.getByRole("checkbox", { name: /select arcfront-cloud\.com \(SOA\)/i }));
+    await user.click(screen.getByRole("checkbox", { name: /select example-cloud\.com \(SOA\)/i }));
     await user.click(screen.getByRole("button", { name: /set ttl \(2\)/i }));
     expect(onBulkTtl).toHaveBeenCalledWith(["rec_1", "rec_2"]);
 

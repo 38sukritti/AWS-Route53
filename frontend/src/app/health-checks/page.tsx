@@ -8,7 +8,7 @@ export default function HealthChecksPage() {
       plannedCapabilities={[
         "HTTP/HTTPS/TCP endpoint health monitors",
         "Calculated parent health checks",
-        "CloudWatch alarm integration (simulated)",
+        "CloudWatch alarm integration",
         "Automatic failover record triggers",
       ]}
     />

@@ -12,7 +12,7 @@ interface ShortcutsModalProps {
 
 const SHORTCUTS = [
   { keys: "Alt + S", desc: "Focus global hosted zone search" },
-  { keys: "Alt + C", desc: "Toggle simulated AWS CloudShell drawer" },
+  { keys: "Alt + C", desc: "Toggle AWS CloudShell drawer" },
   { keys: "Alt + T", desc: "Toggle light / dark theme" },
   { keys: "Alt + K / ?", desc: "Open keyboard shortcuts reference" },
   { keys: "Esc", desc: "Close open dialogs, menus, or drawers" },

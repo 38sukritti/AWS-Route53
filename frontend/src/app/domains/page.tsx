@@ -138,7 +138,7 @@ export default function RegisteredDomainsPage() {
       setNewDomainName("");
       await fetchDomains();
       showToast({
-        title: "Domain registered (simulated)",
+        title: "Domain registered",
         message: `${created.domain_name} registered${created.hosted_zone_id ? ` with Hosted Zone ${created.hosted_zone_id}` : ""}`,
         variant: "success",
       });
@@ -188,7 +188,7 @@ export default function RegisteredDomainsPage() {
       await fetchDomains();
       showToast({
         title: "Domain deleted",
-        message: `${deletingDomain.domain_name} removed from simulated domains`,
+        message: `${deletingDomain.domain_name} removed from registered domains`,
         variant: "success",
       });
     } catch (err) {
@@ -215,12 +215,12 @@ export default function RegisteredDomainsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "route53-simulated-domains-report.csv";
+    a.download = "route53-domains-billing-report.csv";
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast({ title: "Billing report exported", message: "Downloaded simulated CSV summary", variant: "success" });
+    showToast({ title: "Billing report exported", message: "Downloaded CSV domain summary", variant: "success" });
   };
 
   return (
@@ -240,10 +240,10 @@ export default function RegisteredDomainsPage() {
               <Info className="h-4 w-4 text-[#0972d3] dark:text-[#539fe5] shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-[#16191f] dark:text-white">
-                  Premium domains now available in Amazon Route 53 (Simulated)
+                  Premium domains now available in Amazon Route 53
                 </p>
                 <p className="text-[#545b64] dark:text-[#aab7b8] mt-0.5">
-                  You can register, manage, and renew simulated domains persisted in SQLite. Search or register a domain to get started.
+                  You can now register, transfer, and renew domains persisted in SQLite. Search for a domain to get started.
                 </p>
               </div>
             </div>
@@ -347,7 +347,7 @@ export default function RegisteredDomainsPage() {
 
           {showInfo && (
             <div className="px-4 sm:px-5 py-3 bg-[#f2f8fd] dark:bg-[#132436] border-b border-[#0972d3]/30 text-xs text-[#16191f] dark:text-[#d5dbdb]">
-              Registered domains store simulated WHOIS/registrar state in SQLite (`auto_renew`, `transfer_lock`, `privacy_protection`, `expires_at`). Transfer lock prevents accidental domain deletion until turned off.
+              Registered domains store registrar state in SQLite (`auto_renew`, `transfer_lock`, `privacy_protection`, `expires_at`). Transfer lock prevents accidental domain deletion until turned off.
             </div>
           )}
 
@@ -379,8 +379,8 @@ export default function RegisteredDomainsPage() {
               title={params.search ? "No matching domains" : "No domains to display"}
               description={
                 params.search
-                  ? `No simulated domain registrations match "${params.search}".`
-                  : "Register your first simulated domain name to configure auto-renew, transfer lock, and an automatic Hosted Zone."
+                  ? `No registered domains match "${params.search}".`
+                  : "Register your first domain name to configure auto-renew, transfer lock, and an automatic Hosted Zone."
               }
               action={
                 params.search ? (
@@ -522,8 +522,8 @@ export default function RegisteredDomainsPage() {
       <Modal
         isOpen={isRegisterOpen}
         onClose={() => setIsRegisterOpen(false)}
-        title="Register domain (Simulated)"
-        subtitle="Create a simulated Route 53 domain registration in SQLite"
+        title="Register domain"
+        subtitle="Create a Route 53 domain registration in SQLite"
         maxWidthClass="max-w-lg"
       >
         <form onSubmit={handleRegisterSubmit} className="space-y-4">
@@ -777,7 +777,7 @@ export default function RegisteredDomainsPage() {
         description={
           deletingDomain?.transfer_lock
             ? "Transfer lock is enabled for this domain. Unlock it under Edit before deleting, or confirming now will return a 409 Conflict warning."
-            : "Remove this simulated domain registration from your account? (Your Hosted Zone records will remain until deleted separately.)"
+            : "Remove this domain registration from your account? (Your Hosted Zone records will remain until deleted separately.)"
         }
         targetName={deletingDomain?.domain_name}
         confirmLabel="Delete domain"

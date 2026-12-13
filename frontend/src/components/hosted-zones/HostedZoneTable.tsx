@@ -397,7 +397,7 @@ export function HostedZoneTable({
 
       {showInfo && (
         <div className="px-4 sm:px-5 py-3 bg-[#f2f8fd] dark:bg-[#132436] border-b border-[#0972d3]/30 text-xs text-[#16191f] dark:text-[#d5dbdb]">
-          A hosted zone is a container for records matching a domain. New zones automatically receive simulated default NS and SOA apex records.
+          A hosted zone is a container for records matching a domain. New zones automatically receive default NS and SOA apex records.
         </div>
       )}
 

@@ -91,7 +91,7 @@ export default function DashboardPage() {
       setDomainCheckResult({
         domain: cleaned,
         status: "available",
-        message: `${cleaned} is available in this simulation. You can create a Hosted Zone for it right now.`,
+        message: `${cleaned} is available. You can create a Hosted Zone for it right now.`,
       });
     }
   };
@@ -203,7 +203,7 @@ export default function DashboardPage() {
 
               {showDashboardInfo && (
                 <div className="p-3 bg-[#f2f8fd] dark:bg-[#132436] border border-[#0972d3]/30 rounded-[6px] text-xs text-[#16191f] dark:text-[#d5dbdb]">
-                  This summary mirrors the AWS Route 53 Console Dashboard using real Hosted Zone and DNS record metrics queried from SQLite. Availability monitoring, Traffic management, and Domain registration link to simulated Route 53 sections.
+                  This summary displays live Hosted Zone, Domain Registration, and DNS record metrics queried directly from SQLite.
                 </div>
               )}
 
@@ -283,7 +283,7 @@ export default function DashboardPage() {
               <div>
                 <h2 className="text-base font-bold">Register domain</h2>
                 <p className="text-xs text-[#545b64] dark:text-[#aab7b8] mt-0.5">
-                  Check domain availability in this simulation, or open{" "}
+                  Check domain availability in your account, or open{" "}
                   <Link href="/hosted-zones/create" className="text-[#0972d3] dark:text-[#539fe5] underline">
                     Create hosted zone
                   </Link>{" "}
@@ -365,7 +365,7 @@ export default function DashboardPage() {
                 </div>
                 <p className="text-2xl font-bold">{stats.private_hosted_zones}</p>
                 <p className="text-[11px] text-[#545b64] dark:text-[#aab7b8] mt-2">
-                  Simulated VPC internal DNS
+                  Private VPC DNS routing
                 </p>
               </div>
 
@@ -463,7 +463,7 @@ export default function DashboardPage() {
                   <div className="px-5 py-3.5 border-b border-[#eaeded] dark:border-[#2a3644]">
                     <h2 className="text-base font-bold">How it works</h2>
                     <p className="text-xs text-[#545b64] dark:text-[#aab7b8]">
-                      Route 53 domain &amp; DNS record workflow simulated in SQLite
+                      Route 53 domain &amp; DNS record workflow backed by SQLite
                     </p>
                   </div>
                   <div className="p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">

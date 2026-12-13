@@ -186,13 +186,6 @@ export function Sidebar({ isOpen, onCollapse, onCloseMobile }: SidebarProps) {
             </div>
           </nav>
         </div>
-
-        <div className="p-3 m-3 bg-[#fafafa] dark:bg-[#0f141a] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[4px] text-[11px] text-[#545b64] dark:text-[#aab7b8] leading-snug shrink-0">
-          <p className="font-semibold text-[#16191f] dark:text-white">Simulated Environment</p>
-          <p className="mt-0.5">
-            Persists to local SQLite and does not modify public DNS.
-          </p>
-        </div>
       </aside>
     </>
   );

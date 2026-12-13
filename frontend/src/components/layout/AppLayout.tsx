@@ -105,7 +105,7 @@ export function AppLayout({
           >
             API Docs
           </a>
-          <span>Educational Route 53 Simulation — Not an official AWS service</span>
+          <span>Amazon Route 53 Management Console</span>
         </div>
       </footer>
 

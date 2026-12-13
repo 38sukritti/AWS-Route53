@@ -26,7 +26,7 @@ export function CloudShellDrawer({ isOpen, onClose }: CloudShellDrawerProps) {
       id: 0,
       command: "help",
       output:
-        "AWS Route 53 Simulated CloudShell\nCommands:\n  aws route53 list-hosted-zones\n  aws route53 list-resource-record-sets --hosted-zone-id <ZONE_ID>\n  clear\n  help",
+        "AWS Route 53 CloudShell\nCommands:\n  aws route53 list-hosted-zones\n  aws route53 list-resource-record-sets --hosted-zone-id <ZONE_ID>\n  clear\n  help",
     },
   ]);
 
@@ -108,7 +108,7 @@ export function CloudShellDrawer({ isOpen, onClose }: CloudShellDrawerProps) {
           {
             id: Date.now(),
             command: raw,
-            output: `Unknown command '${raw}'. Type 'help' for supported simulated Route 53 CLI commands.`,
+            output: `Unknown command '${raw}'. Type 'help' for supported Route 53 CLI commands.`,
             isError: true,
           },
         ]);
@@ -125,12 +125,12 @@ export function CloudShellDrawer({ isOpen, onClose }: CloudShellDrawerProps) {
     <div
       className="fixed bottom-0 left-0 right-0 z-50 bg-[#0f141a] text-[#f2f3f3] border-t-2 border-[#ec7211] shadow-2xl"
       role="region"
-      aria-label="Simulated AWS CloudShell"
+      aria-label="AWS CloudShell"
     >
       <div className="flex items-center justify-between px-4 py-2 bg-[#161e2d] border-b border-[#2a3644] text-xs">
         <div className="flex items-center gap-2 font-semibold">
           <Terminal className="h-3.5 w-3.5 text-[#ff9900]" />
-          <span>AWS CloudShell (Simulated Route 53 CLI)</span>
+          <span>AWS CloudShell — Route 53 CLI</span>
         </div>
         <div className="flex items-center gap-2">
           <button

@@ -9,7 +9,7 @@ export default function ResolverVpcsPage() {
       description="Inspect VPC DNS resolution settings and associate Private Hosted Zones."
       createLabel="Associate VPC"
       columns={["VPC ID", "Name", "DNS resolution", "DNS hostnames", "Autodefined rules", "Status"]}
-      infoText="VPC Resolver configuration is simulated for AWS Route 53 Console navigation parity. Associate simulated VPC IDs when creating Private Hosted Zones."
+      infoText="VPC Resolver configuration provides AWS Route 53 Console navigation parity. Associate VPC IDs when creating Private Hosted Zones."
     />
   );
 }

@@ -539,10 +539,10 @@ export function DNSRecordTable({
         {showInfo && (
           <div className="p-3 bg-[#f2f8fd] dark:bg-[#132436] border border-[#0972d3]/30 rounded-[4px] text-xs text-[#16191f] dark:text-[#d1d5db] space-y-1">
             <p className="font-semibold text-[#0972d3] dark:text-[#539fe5]">
-              About Hosted Zone DNS Records (Simulated)
+              About Hosted Zone DNS Records
             </p>
             <p>
-              New hosted zones automatically receive simulated default NS and SOA apex records marked with Record protection to prevent accidental deletion. Supported record types: A, AAAA, CNAME, TXT, MX, NS, PTR, SRV, CAA, and SOA.
+              New hosted zones automatically receive default NS and SOA apex records marked with Record protection to prevent accidental deletion. Supported record types: A, AAAA, CNAME, TXT, MX, NS, PTR, SRV, CAA, and SOA.
             </p>
           </div>
         )}

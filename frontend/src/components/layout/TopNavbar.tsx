@@ -72,6 +72,7 @@ const BREADCRUMB_MAP: Record<string, string[]> = {
   "/ip-routing/cidr-collections": ["IP-based routing", "CIDR collections"],
   "/traffic-policies": ["Traffic policies"],
   "/traffic-policies/records": ["Traffic flow", "Policy records"],
+  "/cloudshell": ["AWS CloudShell"],
 };
 
 export function TopNavbar({
@@ -230,15 +231,14 @@ export function TopNavbar({
         {/* Right Controls */}
         <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
           {/* CloudShell */}
-          <button
-            type="button"
-            onClick={onToggleCloudShell}
-            aria-label="Toggle CloudShell"
-            title="CloudShell (Alt+C)"
+          <Link
+            href="/cloudshell"
+            aria-label="Open AWS CloudShell"
+            title="AWS CloudShell (Alt+C)"
             className="p-2 text-[#414d5c] dark:text-[#aab7b8] hover:text-[#16191f] dark:hover:text-white hover:bg-[#f2f3f3] dark:hover:bg-[#232f3e] rounded-[4px]"
           >
             <Terminal className="h-4 w-4" />
-          </button>
+          </Link>
 
           {/* Theme quick toggle */}
           <button
@@ -268,7 +268,7 @@ export function TopNavbar({
                 </p>
                 <div className="py-2.5 flex items-start gap-2 text-[#545b64] dark:text-[#aab7b8]">
                   <ShieldCheck className="h-4 w-4 text-[#037f0c] dark:text-[#4ade80] shrink-0 mt-0.5" />
-                  <span>All simulated Route 53 control plane endpoints are operating normally.</span>
+                  <span>All Route 53 control plane endpoints are operating normally.</span>
                 </div>
               </div>
             )}
@@ -288,7 +288,7 @@ export function TopNavbar({
               <div className="absolute right-0 mt-1.5 w-72 bg-white dark:bg-[#161d26] border border-[#879596] dark:border-[#414d5c] rounded-[4px] shadow-lg p-3 z-50 text-xs space-y-2">
                 <p className="font-bold">Amazon Route 53 Console Clone</p>
                 <p className="text-[#545b64] dark:text-[#aab7b8] leading-relaxed">
-                  Educational DNS simulation backed by FastAPI and SQLite. No real DNS propagation occurs.
+                  Amazon Route 53 DNS Management Console backed by FastAPI and SQLite.
                 </p>
                 <div className="pt-2 border-t border-[#eaeded] dark:border-[#2a3644] flex flex-col gap-1.5">
                   <button
@@ -392,7 +392,7 @@ export function TopNavbar({
                       setOpenMenu(null);
                       showToast({
                         title: "Console context updated",
-                        message: `Selected ${region.label} (Simulated)`,
+                        message: `Selected ${region.label}`,
                         variant: "info",
                       });
                     }}
@@ -433,7 +433,7 @@ export function TopNavbar({
                   </span>
                 </div>
                 <div className="text-[10px] text-[#545b64] dark:text-[#aab7b8] font-medium">
-                  simulated
+                  root
                 </div>
               </div>
               <ChevronDown className="h-3.5 w-3.5 text-[#545b64] dark:text-[#aab7b8]" />

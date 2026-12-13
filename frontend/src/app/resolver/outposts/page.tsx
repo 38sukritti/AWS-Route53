@@ -6,10 +6,10 @@ export default function ResolverOutpostsPage() {
       breadcrumbParent="Resolver"
       breadcrumbParentHref="/resolver"
       title="Outposts"
-      description="View Resolver endpoints provisioned on simulated AWS Outposts."
+      description="View Resolver endpoints provisioned on AWS Outposts."
       createLabel="Create Outpost resolver"
       columns={["Outpost ID", "Resolver ID", "Instance count", "Preferred IP", "Status"]}
-      infoText="Route 53 Resolver on AWS Outposts keeps local DNS resolution operational on-premises (simulated section)."
+      infoText="Route 53 Resolver on AWS Outposts keeps local DNS resolution operational on-premises."
     />
   );
 }

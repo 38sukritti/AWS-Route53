@@ -127,12 +127,12 @@ export function HostedZoneDetails({ zone, onEdit, onDelete }: HostedZoneDetailsP
 
         <div>
           <span className="text-[#545b64] dark:text-[#aab7b8] block mb-0.5">
-            {zone.zone_type === "PRIVATE" ? "Associated VPC (Simulated)" : "Routing scope"}
+            {zone.zone_type === "PRIVATE" ? "Associated VPC" : "Routing scope"}
           </span>
           <span className="font-mono break-all">
             {zone.zone_type === "PRIVATE"
               ? `${zone.vpc_id || "vpc-0a1b2c3d4e5f67890"} (${zone.vpc_region || "us-east-1"})`
-              : "Public Internet (Simulated)"}
+              : "Public Internet"}
           </span>
         </div>
 

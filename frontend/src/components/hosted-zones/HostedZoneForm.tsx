@@ -198,7 +198,7 @@ function CreateHostedZoneForm({
                 Private hosted zone
               </div>
               <p className="text-xs text-[#545b64] dark:text-[#aab7b8] mt-1">
-                A private hosted zone determines how traffic is routed within an Amazon VPC (simulated).
+                A private hosted zone determines how traffic is routed within an Amazon VPC.
               </p>
             </div>
           </button>
@@ -209,7 +209,7 @@ function CreateHostedZoneForm({
         <div className="p-4 bg-[#fafafa] dark:bg-[#1c2632] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[4px] space-y-3">
           <div>
             <h4 className="text-[13px] font-bold">
-              VPCs to associate with the hosted zone (Simulated)
+              VPCs to associate with the hosted zone
             </h4>
             <p className="text-xs text-[#545b64] dark:text-[#aab7b8]">
               Private hosted zones require a VPC association metadata entry. No live AWS VPC connection is performed.

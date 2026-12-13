@@ -6,10 +6,10 @@ export default function GlobalResolversPage() {
       breadcrumbParent="Global Resolver"
       breadcrumbParentHref="/global-resolver/resolvers"
       title="Global resolvers"
-      description="Manage globally distributed DNS resolver endpoints and DNS views (simulated)."
+      description="Manage globally distributed DNS resolver endpoints and DNS views."
       createLabel="Create global resolver"
       columns={["ID", "Name", "Status", "Regions", "Firewall rule group", "Created"]}
-      infoText="Route 53 Global Resolver mirrors the console section for global DNS routing controls in simulation mode."
+      infoText="Route 53 Global Resolver mirrors the AWS console section for global DNS routing controls."
     />
   );
 }

@@ -51,10 +51,10 @@ export function ComingSoonView({
         <div className="p-5 sm:p-6 space-y-4">
           <div className="p-4 bg-[#f2f8fd] dark:bg-[#1c2632] border border-[#0972d3]/30 rounded-[4px] text-[13px]">
             <p className="font-semibold text-[#0972d3] dark:text-[#539fe5]">
-              Simulated Console Section
+              Route 53 Console Section
             </p>
             <p className="text-[#545b64] dark:text-[#aab7b8] mt-1">
-              This section is included for AWS Route 53 navigation parity. Full domain and DNS record management is available under <strong>Hosted zones</strong> and <strong>DNS records</strong>.
+              This section provides AWS Route 53 navigation parity. Full domain and DNS record management is available under <strong>Hosted zones</strong>, <strong>DNS records</strong>, and <strong>Registered domains</strong>.
             </p>
           </div>
 
