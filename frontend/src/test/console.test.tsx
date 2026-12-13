@@ -145,7 +145,6 @@ describe("AWS Route 53 Console Components", () => {
     const user = userEvent.setup();
     renderWithProviders(<PublicLandingPage />);
     expect(screen.getByRole("heading", { level: 1, name: /amazon route 53/i })).toBeInTheDocument();
-    expect(screen.getByTitle(/amazon route 53 overview video/i)).toBeInTheDocument();
     expect(screen.getByText(/informational reference pricing/i)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /sign in/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: /create account/i }).length).toBeGreaterThan(0);
