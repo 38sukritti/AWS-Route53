@@ -15,7 +15,6 @@ interface SidebarProps {
 interface NavItem {
   label: string;
   href: string;
-  matchPrefix: string;
   badge?: string;
 }
 
@@ -26,11 +25,11 @@ interface NavGroup {
 }
 
 const TOP_ITEMS: NavItem[] = [
-  { label: "Dashboard", href: "/dashboard", matchPrefix: "/dashboard" },
-  { label: "Hosted zones", href: "/hosted-zones", matchPrefix: "/hosted-zones" },
-  { label: "DNS records", href: "/dns-records", matchPrefix: "/dns-records" },
-  { label: "Health checks", href: "/health-checks", matchPrefix: "/health-checks" },
-  { label: "Profiles", href: "/profiles", matchPrefix: "/profiles" },
+  { label: "Dashboard", href: "/dashboard" },
+  { label: "Hosted zones", href: "/hosted-zones" },
+  { label: "DNS records", href: "/dns-records" },
+  { label: "Health checks", href: "/health-checks" },
+  { label: "Profiles", href: "/profiles" },
 ];
 
 const COLLAPSIBLE_GROUPS: NavGroup[] = [
@@ -38,39 +37,42 @@ const COLLAPSIBLE_GROUPS: NavGroup[] = [
     id: "global-resolver",
     title: "Global Resolver",
     items: [
-      { label: "Global resolvers", href: "/resolver?view=global-resolvers", matchPrefix: "/resolver?view=global", badge: "New" },
-      { label: "Shared DNS views", href: "/resolver?view=shared-views", matchPrefix: "/resolver?view=shared", badge: "New" },
+      { label: "Global resolvers", href: "/global-resolver/resolvers", badge: "New" },
+      { label: "Shared DNS views", href: "/global-resolver/shared-views", badge: "New" },
     ],
   },
   {
     id: "vpc-resolver",
     title: "VPC Resolver",
     items: [
-      { label: "VPCs", href: "/resolver", matchPrefix: "/resolver" },
-      { label: "Inbound endpoints", href: "/resolver?view=inbound", matchPrefix: "/resolver?view=inbound" },
-      { label: "Outbound endpoints", href: "/resolver?view=outbound", matchPrefix: "/resolver?view=outbound" },
-      { label: "Rules", href: "/resolver?view=rules", matchPrefix: "/resolver?view=rules" },
-      { label: "Query logging", href: "/resolver?view=logging", matchPrefix: "/resolver?view=logging" },
-      { label: "Outposts", href: "/resolver?view=outposts", matchPrefix: "/resolver?view=outposts" },
+      { label: "VPCs", href: "/resolver/vpcs" },
+      { label: "Inbound endpoints", href: "/resolver/inbound-endpoints" },
+      { label: "Outbound endpoints", href: "/resolver/outbound-endpoints" },
+      { label: "Rules", href: "/resolver/rules" },
+      { label: "Query logging", href: "/resolver/query-logging" },
+      { label: "Outposts", href: "/resolver/outposts" },
     ],
   },
   {
     id: "domains",
     title: "Domains",
     items: [
-      { label: "Registered domains", href: "/domains", matchPrefix: "/domains" },
-      { label: "Requests", href: "/domains?tab=requests", matchPrefix: "/domains?tab=requests" },
+      { label: "Registered domains", href: "/domains" },
+      { label: "Requests", href: "/domains/requests" },
     ],
   },
   {
     id: "ip-routing",
     title: "IP-based routing",
-    items: [{ label: "CIDR collections", href: "/traffic-policies?view=cidr", matchPrefix: "/traffic-policies?view=cidr" }],
+    items: [{ label: "CIDR collections", href: "/ip-routing/cidr-collections" }],
   },
   {
     id: "traffic",
     title: "Traffic flow",
-    items: [{ label: "Traffic policies", href: "/traffic-policies", matchPrefix: "/traffic-policies" }],
+    items: [
+      { label: "Traffic policies", href: "/traffic-policies" },
+      { label: "Policy records", href: "/traffic-policies/records" },
+    ],
   },
 ];
 
@@ -84,22 +86,29 @@ export function Sidebar({ isOpen, onCollapse, onCloseMobile }: SidebarProps) {
 
   if (!isOpen) return null;
 
+  const isRouteActive = (href: string) => {
+    if (href === "/domains") {
+      return pathname === "/domains";
+    }
+    if (href === "/traffic-policies") {
+      return pathname === "/traffic-policies";
+    }
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   const renderLink = (item: NavItem, indent = false) => {
-    const cleanTarget = item.href.split("?")[0];
-    const isExactRoute =
-      !item.href.includes("?") &&
-      (pathname === cleanTarget || pathname.startsWith(`${cleanTarget}/`));
+    const active = isRouteActive(item.href);
 
     return (
-      <li key={item.label + item.href}>
+      <li key={item.href}>
         <Link
           href={item.href}
           onClick={onCloseMobile}
           className={cn(
             "flex items-center justify-between py-1.5 pr-4 text-[13px] transition-colors",
             indent ? "pl-7" : "pl-4",
-            isExactRoute
-              ? "text-[#0972d3] dark:text-[#539fe5] font-bold"
+            active
+              ? "text-[#0972d3] dark:text-[#539fe5] font-bold bg-[#f2f8fd]/60 dark:bg-[#1c2632]/70 border-r-2 border-[#0972d3] dark:border-[#539fe5]"
               : "text-[#16191f] dark:text-[#d5dbdb] hover:text-[#0972d3] dark:hover:text-[#539fe5] font-normal"
           )}
         >
@@ -121,7 +130,7 @@ export function Sidebar({ isOpen, onCollapse, onCloseMobile }: SidebarProps) {
         onClick={onCloseMobile}
       />
 
-      <aside className="fixed lg:sticky top-[5.25rem] left-0 z-30 h-[calc(100vh-5.25rem)] w-56 shrink-0 bg-white dark:bg-[#161d26] border-r border-[#d5dbdb] dark:border-[#2a3644] flex flex-col justify-between overflow-y-auto">
+      <aside className="fixed lg:static top-[5.25rem] left-0 z-30 h-[calc(100vh-5.25rem)] lg:h-full w-56 shrink-0 bg-white dark:bg-[#161d26] border-r border-[#d5dbdb] dark:border-[#2a3644] flex flex-col justify-between overflow-y-auto">
         <div>
           <div className="flex items-center justify-between px-4 py-3.5">
             <h2 className="text-[15px] font-bold text-[#16191f] dark:text-white">Route 53</h2>
@@ -178,7 +187,7 @@ export function Sidebar({ isOpen, onCollapse, onCloseMobile }: SidebarProps) {
           </nav>
         </div>
 
-        <div className="p-3 m-3 bg-[#fafafa] dark:bg-[#0f141a] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[4px] text-[11px] text-[#545b64] dark:text-[#aab7b8] leading-snug">
+        <div className="p-3 m-3 bg-[#fafafa] dark:bg-[#0f141a] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[4px] text-[11px] text-[#545b64] dark:text-[#aab7b8] leading-snug shrink-0">
           <p className="font-semibold text-[#16191f] dark:text-white">Simulated Environment</p>
           <p className="mt-0.5">
             Persists to local SQLite and does not modify public DNS.

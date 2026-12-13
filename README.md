@@ -138,6 +138,7 @@ ArcFront/
 - **`user_sessions`**: `id` (PK), `jti` (unique, indexed), `user_id` (FK -> `users.id` ON DELETE CASCADE), `remember_me`, `is_revoked`, `expires_at`, `created_at`.
 - **`hosted_zones`**: `id` (PK), `zone_id` (unique, indexed, e.g. `Z0...`), `user_id` (FK -> `users.id` ON DELETE CASCADE), `domain_name` (indexed), `description`, `zone_type` (`PUBLIC`/`PRIVATE`), `vpc_id`, `vpc_region`, `created_at`, `updated_at`. Unique constraint on `(user_id, domain_name)`.
 - **`dns_records`**: `id` (PK), `record_id` (unique, indexed, e.g. `rec_...`), `hosted_zone_id` (FK -> `hosted_zones.id` ON DELETE CASCADE), `record_name` (indexed), `record_type` (indexed), `ttl`, `record_values` (JSON array), `routing_policy`, `differentiator`, `is_alias`, `alias_target`, `health_check_id`, `evaluate_target_health`, `is_protected`, `is_system`, `created_at`, `updated_at`. Unique constraint on `(hosted_zone_id, record_name, record_type)`.
+- **`registered_domains`**: `id` (PK), `domain_id` (unique, indexed, e.g. `dom_...`), `user_id` (FK -> `users.id` ON DELETE CASCADE), `domain_name` (indexed), `status`, `registration_years`, `auto_renew`, `transfer_lock`, `privacy_protection`, `contact_email`, `hosted_zone_id`, `expires_at`, `created_at`, `updated_at`. Unique constraint on `(user_id, domain_name)`.
 
 ### Relationships
 - One `User` owns many `HostedZone` rows and many `UserSession` rows.
@@ -175,6 +176,11 @@ Interactive OpenAPI / Swagger UI is available at `/docs` (and ReDoc at `/redoc`)
 | `PUT` | `/api/hosted-zones/{zone_id}/records/{record_id}` | Update DNS record |
 | `PATCH` | `/api/hosted-zones/{zone_id}/records/{record_id}/protection` | Toggle record deletion protection (`is_protected`) |
 | `DELETE` | `/api/hosted-zones/{zone_id}/records/{record_id}` | Delete unprotected DNS record (`204`, or `409` if protected) |
+| `GET` | `/api/domains` | List owned simulated domain registrations (`search`, sorting, pagination) |
+| `POST` | `/api/domains` | Register a simulated domain (optionally auto-creates linked Hosted Zone) |
+| `GET` | `/api/domains/{domain_id}` | Get simulated domain details (`403` if owned by another user) |
+| `PUT` | `/api/domains/{domain_id}` | Update auto-renew, transfer lock, privacy, contact email, or renew years |
+| `DELETE` | `/api/domains/{domain_id}` | Delete unlocked domain registration (`204`, or `409` if transfer-locked) |
 
 ---
 

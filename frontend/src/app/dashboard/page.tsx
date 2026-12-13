@@ -26,11 +26,14 @@ import { formatUtcTimestamp } from "@/lib/utils";
 import { isValidDomainName } from "@/lib/validations";
 import { ApiError } from "@/services/api";
 import { authService } from "@/services/auth.service";
+import { domainsService } from "@/services/domains.service";
 import { DashboardStats } from "@/types/auth";
 import { SUPPORTED_RECORD_TYPES } from "@/types/dns-record";
+import { RegisteredDomain } from "@/types/domain";
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [domainsList, setDomainsList] = useState<RegisteredDomain[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showDashboardInfo, setShowDashboardInfo] = useState(false);
@@ -46,8 +49,12 @@ export default function DashboardPage() {
     setIsLoading(true);
     setError(null);
     try {
-      const data = await authService.getDashboardStats();
+      const [data, domRes] = await Promise.all([
+        authService.getDashboardStats(),
+        domainsService.list({ page_size: 50 }).catch(() => ({ items: [] as RegisteredDomain[], total: 0 })),
+      ]);
       setStats(data);
+      setDomainsList(domRes.items);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Failed to load Route 53 statistics");
     } finally {
@@ -70,12 +77,15 @@ export default function DashboardPage() {
       });
       return;
     }
-    const existing = stats?.recent_zones.find((z) => z.domain_name.toLowerCase() === cleaned);
-    if (existing) {
+    const existingZone = stats?.recent_zones.find((z) => z.domain_name.toLowerCase() === cleaned);
+    const existingDom = domainsList.find((d) => d.domain_name.toLowerCase() === cleaned);
+    if (existingZone || existingDom) {
       setDomainCheckResult({
         domain: cleaned,
         status: "exists",
-        message: `${cleaned} is already configured as a Hosted Zone (${existing.zone_id}) in your account.`,
+        message: existingDom
+          ? `${cleaned} is already registered (${existingDom.domain_id}) in your account.`
+          : `${cleaned} is already configured as a Hosted Zone (${existingZone?.zone_id}) in your account.`,
       });
     } else {
       setDomainCheckResult({
@@ -249,12 +259,19 @@ export default function DashboardPage() {
                 <div className="p-5 flex flex-col justify-between gap-3">
                   <div className="text-center space-y-1">
                     <h3 className="text-sm font-bold">Domain registration</h3>
-                    <p className="text-lg font-bold text-[#545b64] dark:text-[#aab7b8]">Simulated</p>
-                    <p className="text-xs text-[#545b64] dark:text-[#aab7b8]">Domains module</p>
+                    <Link
+                      href="/domains"
+                      className="inline-block text-3xl font-bold text-[#16191f] dark:text-white underline decoration-[#879596] underline-offset-4 hover:text-[#0972d3] dark:hover:text-[#539fe5]"
+                    >
+                      {domainsList.length}
+                    </Link>
+                    <p className="text-xs text-[#545b64] dark:text-[#aab7b8]">
+                      Registered {domainsList.length === 1 ? "domain" : "domains"}
+                    </p>
                   </div>
                   <div className="text-center">
                     <Link href="/domains">
-                      <Button variant="secondary" size="sm">View domains</Button>
+                      <Button variant="secondary" size="sm">Register domain</Button>
                     </Link>
                   </div>
                 </div>
@@ -479,9 +496,43 @@ export default function DashboardPage() {
                     </div>
                   </div>
                 </div>
+
+                {/* Horizontal More resources strip balancing left & right column heights */}
+                <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[8px] overflow-hidden">
+                  <div className="px-5 py-3 border-b border-[#eaeded] dark:border-[#2a3644]">
+                    <h2 className="text-sm font-bold">More resources</h2>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#eaeded] dark:divide-[#2a3644] text-xs">
+                    <Link
+                      href="/domains"
+                      className="flex items-center justify-between px-4 py-3 text-[#0972d3] dark:text-[#539fe5] hover:bg-[#f2f8fd] dark:hover:bg-[#1c2632]"
+                    >
+                      <span>Registered domains console</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                    </Link>
+                    <a
+                      href={`${process.env.NEXT_PUBLIC_API_URL || ""}/docs`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-between px-4 py-3 text-[#0972d3] dark:text-[#539fe5] hover:bg-[#f2f8fd] dark:hover:bg-[#1c2632]"
+                    >
+                      <span>FastAPI Swagger Docs (/docs)</span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                    <a
+                      href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-between px-4 py-3 text-[#0972d3] dark:text-[#539fe5] hover:bg-[#f2f8fd] dark:hover:bg-[#1c2632]"
+                    >
+                      <span>AWS Route 53 Guide</span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  </div>
+                </div>
               </div>
 
-              {/* Right 4 cols: Record Breakdown, Recent Activity, More Resources */}
+              {/* Right 4 cols: Record Breakdown + Compact Notifications */}
               <div className="lg:col-span-4 space-y-6">
                 <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[8px] overflow-hidden">
                   <div className="px-5 py-3.5 bg-[#fafafa] dark:bg-[#1c2632] border-b border-[#d5dbdb] dark:border-[#2a3644]">
@@ -534,7 +585,7 @@ export default function DashboardPage() {
                     </div>
                   ) : (
                     <ul className="divide-y divide-[#eaeded] dark:divide-[#2a3644] text-xs">
-                      {filteredActivity.slice(0, 6).map((act, idx) => (
+                      {filteredActivity.slice(0, 4).map((act, idx) => (
                         <li key={`${act.zone_id}-${act.resource_name}-${idx}`} className="px-4 py-2.5">
                           <div className="flex items-center justify-between gap-2">
                             <Link
@@ -554,45 +605,6 @@ export default function DashboardPage() {
                       ))}
                     </ul>
                   )}
-                </div>
-
-                <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[8px] overflow-hidden">
-                  <div className="px-5 py-3.5 border-b border-[#eaeded] dark:border-[#2a3644]">
-                    <h2 className="text-base font-bold">More resources</h2>
-                  </div>
-                  <ul className="divide-y divide-[#eaeded] dark:divide-[#2a3644] text-[13px]">
-                    <li>
-                      <Link
-                        href="/hosted-zones"
-                        className="flex items-center justify-between px-5 py-3 text-[#0972d3] dark:text-[#539fe5] hover:bg-[#f2f8fd] dark:hover:bg-[#1c2632]"
-                      >
-                        <span>Hosted zones console</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </li>
-                    <li>
-                      <a
-                        href={`${process.env.NEXT_PUBLIC_API_URL || ""}/docs`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center justify-between px-5 py-3 text-[#0972d3] dark:text-[#539fe5] hover:bg-[#f2f8fd] dark:hover:bg-[#1c2632]"
-                      >
-                        <span>FastAPI OpenAPI reference (/docs)</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center justify-between px-5 py-3 text-[#0972d3] dark:text-[#539fe5] hover:bg-[#f2f8fd] dark:hover:bg-[#1c2632]"
-                      >
-                        <span>AWS Route 53 Developer Guide</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    </li>
-                  </ul>
                 </div>
               </div>
             </div>

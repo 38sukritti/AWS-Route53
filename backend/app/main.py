@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.database.database import get_db
-from app.routers import auth, dns_records, hosted_zones, users
+from app.routers import auth, dns_records, domains, hosted_zones, users
 from app.utils.exceptions import AppError
 
 settings = get_settings()
@@ -115,3 +115,4 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(hosted_zones.router)
 app.include_router(dns_records.router)
+app.include_router(domains.router)
