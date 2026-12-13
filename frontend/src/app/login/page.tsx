@@ -107,14 +107,6 @@ function LoginFormContent() {
     }
   };
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-[#f2f3f3] dark:bg-[#0b1016] flex items-center justify-center">
-        <LoadingState label="Checking active session..." />
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen flex flex-col bg-[#f2f3f3] dark:bg-[#0b1016] text-[#16191f] dark:text-[#f2f3f3]">
       <header className="h-12 bg-white dark:bg-[#161d26] border-b border-[#d5dbdb] dark:border-[#2a3644] px-4 sm:px-6 flex items-center justify-between">

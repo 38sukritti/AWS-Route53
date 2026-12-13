@@ -1,6 +1,10 @@
 # AWS Route 53 Console Clone
 
-A full-stack web application simulating the **Amazon Route 53 AWS Management Console**, built with **Next.js (App Router), TypeScript, Tailwind CSS, FastAPI, SQLAlchemy, Alembic, and SQLite**.
+A full-stack web application simulating the **Amazon Route 53 AWS Management Console**, built with **Next.js (TypeScript)**, **FastAPI**, and **SQLite**.
+
+- **Live Hosted Demo:** https://aws-route53-ixld.onrender.com
+- **Live API Docs (Swagger):** https://aws-route53-backend-j9yz.onrender.com/docs
+- **GitHub Repository:** https://github.com/38sukritti/AWS-Route53
 
 > **Simulation Notice:** Actual AWS DNS infrastructure, BIND daemon execution, and public DNS propagation are **mocked**. All Hosted Zones, VPC metadata, and DNS Records are persisted locally in SQLite through the FastAPI backend to faithfully simulate AWS Route 53 management workflows.
 
@@ -44,7 +48,13 @@ Build a production-structured, enterprise-grade AWS Route 53 management console 
 - **Route 53 Dashboard:** Live metrics queried from SQLite (total hosted zones, public/private counts, total DNS records, per-type breakdown, recent hosted zones).
 - **Hosted Zones CRUD:** Create Public/Private zones (with simulated VPC ID & Region), search by domain/Zone ID, filter by Public/Private, sort columns, paginate, edit metadata, export JSON or BIND zone file, and cascade-delete with confirmation dialog.
 - **DNS Records CRUD (All 9 Required Types + SOA):** Dynamic type-aware form and strict client + backend validation for `A`, `AAAA`, `CNAME`, `TXT`, `MX`, `NS`, `PTR`, `SRV`, `CAA`, and `SOA`, multi-value support, TTL presets, Alias target routing, Routing policy selector + Differentiator, Health check ID + Evaluate target health, Record protection (blocks deleting protected records), Automatic/Manual search mode + type/routing filters + sorting + pagination across an 11-column AWS Route 53 table, automatic default `NS`/`SOA` apex record generation on zone creation, and BIND zone file import (`sample-bind-zone.zone` included).
-- **Simulated AWS Console Sections:** Navigation parity for **Traffic Policies**, **Health Checks**, **Resolver**, and **Profiles** with professional Coming Soon views.
+- **Simulated AWS Console Sections:** Navigation parity for **Global Resolver**, **VPC Resolver**, **Domains (Registered domains)**, **IP-based routing**, **Traffic Policies**, **Health Checks**, and **Profiles** with structured Coming Soon / simulated views.
+- **Bonus Capabilities (All 5 Implemented):**
+  1. **BIND Zone File Import:** Upload or paste BIND zone files (`sample-bind-zone.zone` included) with line-level validation preview and `Skip`/`Overwrite` conflict resolution.
+  2. **JSON & BIND Export:** Download any Hosted Zone and its records in structured JSON (`?format=json`) or valid BIND format (`?format=bind`).
+  3. **Dark Mode:** Persistent AWS Light/Dark theme switcher with flash-free startup script.
+  4. **Keyboard Shortcuts:** Console-wide shortcuts (`Alt+S` global search, `Alt+C` CloudShell drawer, `Alt+T` theme toggle, `Alt+K` / `?` shortcut reference modal).
+  5. **Bulk Operations:** Multi-select bulk delete on Hosted Zones and bulk TTL updates / bulk delete on DNS Records.
 
 ---
 

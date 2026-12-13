@@ -139,12 +139,23 @@ describe("AWS Route 53 Console Components", () => {
     expect(validSignup.success).toBe(true);
   });
 
-  it("renders public Route 53 landing page with navigation, pricing notice, and auth CTAs", async () => {
+  it("renders public Route 53 landing page with navigation, pricing notice, interactive accordions, and auth CTAs", async () => {
+    const user = userEvent.setup();
     renderWithProviders(<PublicLandingPage />);
-    expect(screen.getByRole("heading", { name: /amazon route 53/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /amazon route 53/i })).toBeInTheDocument();
     expect(screen.getByText(/simulated \/ informational pricing/i)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /sign in/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: /create account/i }).length).toBeGreaterThan(0);
+
+    // Toggle Benefits accordion item
+    await user.click(
+      screen.getByRole("button", {
+        name: /set up your dns routing in minutes/i,
+      })
+    );
+    expect(
+      screen.getByText(/using type-specific form validation, ttl presets/i)
+    ).toBeInTheDocument();
   });
 
   it("validates and submits HostedZoneForm for public and private zones", async () => {
@@ -201,6 +212,8 @@ describe("AWS Route 53 Console Components", () => {
     );
 
     expect(screen.getByText("arcfront-cloud.com")).toBeInTheDocument();
+    expect(screen.getAllByText("Standard").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Route 53").length).toBeGreaterThan(0);
     await user.selectOptions(screen.getByLabelText(/filter by zone type/i), "PRIVATE");
     expect(onUpdateParams).toHaveBeenCalledWith({ zone_type: "PRIVATE" });
 

@@ -55,6 +55,7 @@ export function AppLayout({
       <div className="flex flex-1 min-w-0">
         <Sidebar
           isOpen={sidebarOpen}
+          onCollapse={() => setSidebarOpen(false)}
           onCloseMobile={() => {
             if (typeof window !== "undefined" && window.innerWidth < 1024) {
               setSidebarOpen(false);

@@ -16,6 +16,7 @@ import {
   Edit3,
   Eye,
   Globe,
+  Info,
   Lock,
   RefreshCw,
   Search,
@@ -62,10 +63,17 @@ export function HostedZoneTable({
 }: HostedZoneTableProps) {
   const { showToast } = useToast();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [showInfo, setShowInfo] = useState(false);
+  const [searchMode, setSearchMode] = useState<"automatic" | "manual">("automatic");
+  const [searchDraft, setSearchDraft] = useState(params.search || "");
 
   useEffect(() => {
     setSelectedIds((prev) => prev.filter((id) => items.some((z) => z.zone_id === id)));
   }, [items]);
+
+  useEffect(() => {
+    setSearchDraft(params.search || "");
+  }, [params.search]);
 
   const allSelected = items.length > 0 && selectedIds.length === items.length;
 
@@ -162,6 +170,15 @@ export function HostedZoneTable({
           );
         },
       }),
+      columnHelper.display({
+        id: "tier",
+        header: () => <span className="font-bold">Tier</span>,
+        cell: () => (
+          <span className="text-xs text-[#16191f] dark:text-[#d5dbdb] whitespace-nowrap">
+            Standard
+          </span>
+        ),
+      }),
       columnHelper.accessor("zone_type", {
         header: () => (
           <button
@@ -186,6 +203,15 @@ export function HostedZoneTable({
             </span>
           );
         },
+      }),
+      columnHelper.display({
+        id: "created_by",
+        header: () => <span className="font-bold">Created by</span>,
+        cell: () => (
+          <span className="text-xs text-[#545b64] dark:text-[#aab7b8] whitespace-nowrap">
+            Route 53
+          </span>
+        ),
       }),
       columnHelper.accessor("record_count", {
         header: () => (
@@ -306,6 +332,15 @@ export function HostedZoneTable({
           <h2 className="text-lg font-bold text-[#16191f] dark:text-white">
             Hosted zones <span className="font-normal text-[#545b64] dark:text-[#aab7b8]">({total})</span>
           </h2>
+          <button
+            type="button"
+            onClick={() => setShowInfo((prev) => !prev)}
+            aria-expanded={showInfo}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0972d3] dark:text-[#539fe5] hover:underline"
+          >
+            <Info className="h-3.5 w-3.5" />
+            Info
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -360,30 +395,72 @@ export function HostedZoneTable({
         </div>
       </div>
 
+      {showInfo && (
+        <div className="px-4 sm:px-5 py-3 bg-[#f2f8fd] dark:bg-[#132436] border-b border-[#0972d3]/30 text-xs text-[#16191f] dark:text-[#d5dbdb]">
+          A hosted zone is a container for records matching a domain. New zones automatically receive simulated default NS and SOA apex records.
+        </div>
+      )}
+
       {/* Filter Toolbar */}
-      <div className="px-4 sm:px-5 py-2.5 bg-[#fafafa] dark:bg-[#1c2632] border-b border-[#d5dbdb] dark:border-[#2a3644] flex flex-wrap items-center gap-2.5">
-        <div className="relative flex-1 max-w-md min-w-[200px]">
-          <Search className="h-3.5 w-3.5 text-[#687078] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={params.search || ""}
-            onChange={(e) => onUpdateParams({ search: e.target.value })}
-            placeholder="Filter hosted zones by property or value"
-            aria-label="Search hosted zones"
-            className="w-full h-9 sm:h-8 pl-8 pr-3 text-[13px] bg-white dark:bg-[#0f141a] border border-[#879596] dark:border-[#414d5c] rounded-[4px] focus:outline-none focus:border-[#0972d3]"
-          />
+      <div className="px-4 sm:px-5 py-2.5 bg-[#fafafa] dark:bg-[#1c2632] border-b border-[#d5dbdb] dark:border-[#2a3644] space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#545b64] dark:text-[#aab7b8]">
+          <span>
+            {searchMode === "automatic"
+              ? "Automatic mode is the current search behavior optimized for best filter results."
+              : "Manual mode is active. Enter your filter query and press Enter or Search."}
+          </span>
+          <button
+            type="button"
+            onClick={() => setSearchMode((prev) => (prev === "automatic" ? "manual" : "automatic"))}
+            className="text-xs font-semibold text-[#0972d3] dark:text-[#539fe5] hover:underline"
+          >
+            {searchMode === "automatic" ? "Switch to Manual mode" : "Switch to Automatic mode"}
+          </button>
         </div>
 
-        <select
-          aria-label="Filter by zone type"
-          value={params.zone_type || ""}
-          onChange={(e) => onUpdateParams({ zone_type: e.target.value as ZoneType | "" })}
-          className="h-9 sm:h-8 px-2.5 text-[13px] bg-white dark:bg-[#0f141a] border border-[#879596] dark:border-[#414d5c] rounded-[4px] focus:outline-none focus:border-[#0972d3]"
-        >
-          <option value="">All types</option>
-          <option value="PUBLIC">Public</option>
-          <option value="PRIVATE">Private</option>
-        </select>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              onUpdateParams({ search: searchDraft });
+            }}
+            className="flex items-center gap-2 flex-1 max-w-md min-w-[200px]"
+          >
+            <div className="relative flex-1">
+              <Search className="h-3.5 w-3.5 text-[#687078] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchDraft}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearchDraft(val);
+                  if (searchMode === "automatic") {
+                    onUpdateParams({ search: val });
+                  }
+                }}
+                placeholder="Filter hosted zones by property or value"
+                aria-label="Search hosted zones"
+                className="w-full h-9 sm:h-8 pl-8 pr-3 text-[13px] bg-white dark:bg-[#0f141a] border border-[#879596] dark:border-[#414d5c] rounded-[4px] focus:outline-none focus:border-[#0972d3]"
+              />
+            </div>
+            {searchMode === "manual" && (
+              <Button type="submit" variant="secondary" size="sm">
+                Search
+              </Button>
+            )}
+          </form>
+
+          <select
+            aria-label="Filter by zone type"
+            value={params.zone_type || ""}
+            onChange={(e) => onUpdateParams({ zone_type: e.target.value as ZoneType | "" })}
+            className="h-9 sm:h-8 px-2.5 text-[13px] bg-white dark:bg-[#0f141a] border border-[#879596] dark:border-[#414d5c] rounded-[4px] focus:outline-none focus:border-[#0972d3]"
+          >
+            <option value="">All types</option>
+            <option value="PUBLIC">Public</option>
+            <option value="PRIVATE">Private</option>
+          </select>
+        </div>
       </div>
 
       {isLoading ? (

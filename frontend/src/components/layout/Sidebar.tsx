@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 interface SidebarProps {
   isOpen: boolean;
+  onCollapse?: () => void;
   onCloseMobile: () => void;
 }
 
@@ -15,6 +16,7 @@ interface NavItem {
   label: string;
   href: string;
   matchPrefix: string;
+  badge?: string;
 }
 
 interface NavGroup {
@@ -33,9 +35,37 @@ const TOP_ITEMS: NavItem[] = [
 
 const COLLAPSIBLE_GROUPS: NavGroup[] = [
   {
-    id: "resolver",
+    id: "global-resolver",
+    title: "Global Resolver",
+    items: [
+      { label: "Global resolvers", href: "/resolver?view=global-resolvers", matchPrefix: "/resolver?view=global", badge: "New" },
+      { label: "Shared DNS views", href: "/resolver?view=shared-views", matchPrefix: "/resolver?view=shared", badge: "New" },
+    ],
+  },
+  {
+    id: "vpc-resolver",
     title: "VPC Resolver",
-    items: [{ label: "Resolver", href: "/resolver", matchPrefix: "/resolver" }],
+    items: [
+      { label: "VPCs", href: "/resolver", matchPrefix: "/resolver" },
+      { label: "Inbound endpoints", href: "/resolver?view=inbound", matchPrefix: "/resolver?view=inbound" },
+      { label: "Outbound endpoints", href: "/resolver?view=outbound", matchPrefix: "/resolver?view=outbound" },
+      { label: "Rules", href: "/resolver?view=rules", matchPrefix: "/resolver?view=rules" },
+      { label: "Query logging", href: "/resolver?view=logging", matchPrefix: "/resolver?view=logging" },
+      { label: "Outposts", href: "/resolver?view=outposts", matchPrefix: "/resolver?view=outposts" },
+    ],
+  },
+  {
+    id: "domains",
+    title: "Domains",
+    items: [
+      { label: "Registered domains", href: "/domains", matchPrefix: "/domains" },
+      { label: "Requests", href: "/domains?tab=requests", matchPrefix: "/domains?tab=requests" },
+    ],
+  },
+  {
+    id: "ip-routing",
+    title: "IP-based routing",
+    items: [{ label: "CIDR collections", href: "/traffic-policies?view=cidr", matchPrefix: "/traffic-policies?view=cidr" }],
   },
   {
     id: "traffic",
@@ -44,7 +74,7 @@ const COLLAPSIBLE_GROUPS: NavGroup[] = [
   },
 ];
 
-export function Sidebar({ isOpen, onCloseMobile }: SidebarProps) {
+export function Sidebar({ isOpen, onCollapse, onCloseMobile }: SidebarProps) {
   const pathname = usePathname();
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 
@@ -55,22 +85,30 @@ export function Sidebar({ isOpen, onCloseMobile }: SidebarProps) {
   if (!isOpen) return null;
 
   const renderLink = (item: NavItem, indent = false) => {
-    const isActive =
-      pathname === item.matchPrefix || pathname.startsWith(`${item.matchPrefix}/`);
+    const cleanTarget = item.href.split("?")[0];
+    const isExactRoute =
+      !item.href.includes("?") &&
+      (pathname === cleanTarget || pathname.startsWith(`${cleanTarget}/`));
+
     return (
-      <li key={item.href}>
+      <li key={item.label + item.href}>
         <Link
           href={item.href}
           onClick={onCloseMobile}
           className={cn(
-            "block py-1.5 pr-4 text-[13px] transition-colors",
+            "flex items-center justify-between py-1.5 pr-4 text-[13px] transition-colors",
             indent ? "pl-7" : "pl-4",
-            isActive
+            isExactRoute
               ? "text-[#0972d3] dark:text-[#539fe5] font-bold"
               : "text-[#16191f] dark:text-[#d5dbdb] hover:text-[#0972d3] dark:hover:text-[#539fe5] font-normal"
           )}
         >
-          {item.label}
+          <span className="truncate">{item.label}</span>
+          {item.badge && (
+            <span className="text-[11px] font-medium text-[#0972d3] dark:text-[#539fe5] shrink-0">
+              {item.badge}
+            </span>
+          )}
         </Link>
       </li>
     );
@@ -95,9 +133,15 @@ export function Sidebar({ isOpen, onCloseMobile }: SidebarProps) {
             >
               <X className="h-4 w-4" />
             </button>
-            <span className="hidden lg:inline-flex text-[#545b64] dark:text-[#aab7b8]">
+            <button
+              type="button"
+              onClick={onCollapse}
+              aria-label="Collapse navigation sidebar"
+              title="Collapse navigation"
+              className="hidden lg:inline-flex p-1 rounded-[4px] text-[#545b64] dark:text-[#aab7b8] hover:bg-[#f2f3f3] dark:hover:bg-[#232f3e] hover:text-[#16191f] dark:hover:text-white"
+            >
               <ChevronLeft className="h-4 w-4" />
-            </span>
+            </button>
           </div>
 
           <nav aria-label="Route 53 navigation" className="pb-4 space-y-2">

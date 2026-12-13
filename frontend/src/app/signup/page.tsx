@@ -19,7 +19,6 @@ import {
 import { AwsLogo } from "@/components/common/AwsLogo";
 import { Button } from "@/components/common/Button";
 import { Input } from "@/components/common/Input";
-import { LoadingState } from "@/components/common/Loading";
 import { useAuth } from "@/hooks/useAuth";
 import { useTheme } from "@/context/ThemeContext";
 import { useToast } from "@/context/ToastContext";
@@ -96,14 +95,6 @@ export default function SignUpPage() {
       showToast({ title: "Sign-up failed", message: msg, variant: "error" });
     }
   };
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-[#f2f3f3] dark:bg-[#0b1016] flex items-center justify-center">
-        <LoadingState label="Checking active session..." />
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f2f3f3] dark:bg-[#0b1016] text-[#16191f] dark:text-[#f2f3f3]">
