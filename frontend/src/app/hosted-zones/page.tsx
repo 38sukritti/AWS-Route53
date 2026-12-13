@@ -11,6 +11,7 @@ import { HostedZoneTable } from "@/components/hosted-zones/HostedZoneTable";
 import { HostedZoneForm } from "@/components/hosted-zones/HostedZoneForm";
 import { useHostedZones } from "@/hooks/useHostedZones";
 import { useToast } from "@/context/ToastContext";
+import { recordConsoleAction } from "@/lib/console-recorder";
 import { ApiError } from "@/services/api";
 import { hostedZonesService } from "@/services/hosted-zones.service";
 import {
@@ -57,6 +58,15 @@ function HostedZonesContent() {
     setFormServerError(null);
     try {
       const created = await createZone(payload);
+      recordConsoleAction({
+        operation: "CreateHostedZone",
+        type: "Write",
+        region: created.vpc_region || "us-east-1",
+        target: created.domain_name,
+        cliCommand: `aws route53 create-hosted-zone --name ${created.domain_name} --caller-reference "z-${created.zone_id}"`,
+        sdkSnippet: `await client.send(new CreateHostedZoneCommand({ Name: "${created.domain_name}", CallerReference: "${created.zone_id}" }));`,
+        cfnSnippet: `  HostedZone${created.zone_id.replace(/[^a-zA-Z0-9]/g, "")}:\n    Type: AWS::Route53::HostedZone\n    Properties:\n      Name: "${created.domain_name}."`,
+      });
       setIsCreateOpen(false);
       showToast({
         title: "Hosted zone created",
@@ -75,6 +85,15 @@ function HostedZonesContent() {
     setFormServerError(null);
     try {
       const updated = await updateZone(editingZone.zone_id, payload);
+      recordConsoleAction({
+        operation: "UpdateHostedZoneComment",
+        type: "Write",
+        region: updated.vpc_region || "us-east-1",
+        target: updated.domain_name,
+        cliCommand: `aws route53 update-hosted-zone-comment --id /hostedzone/${updated.zone_id} --comment "${updated.description || ""}"`,
+        sdkSnippet: `await client.send(new UpdateHostedZoneCommentCommand({ Id: "${updated.zone_id}", Comment: "${updated.description || ""}" }));`,
+        cfnSnippet: `  # Updated HostedZone ${updated.zone_id}`,
+      });
       setEditingZone(null);
       showToast({
         title: "Hosted zone updated",
@@ -93,6 +112,15 @@ function HostedZonesContent() {
     setIsDeleting(true);
     try {
       await deleteZone(deletingZone.zone_id);
+      recordConsoleAction({
+        operation: "DeleteHostedZone",
+        type: "Write",
+        region: deletingZone.vpc_region || "us-east-1",
+        target: deletingZone.domain_name,
+        cliCommand: `aws route53 delete-hosted-zone --id /hostedzone/${deletingZone.zone_id}`,
+        sdkSnippet: `await client.send(new DeleteHostedZoneCommand({ Id: "${deletingZone.zone_id}" }));`,
+        cfnSnippet: `  # Deleted HostedZone ${deletingZone.zone_id}`,
+      });
       showToast({
         title: "Hosted zone deleted",
         message: `${deletingZone.domain_name} and all associated records were deleted`,

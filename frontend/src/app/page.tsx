@@ -470,6 +470,37 @@ export default function PublicLandingPage() {
           </div>
         </div>
 
+        {/* Official AWS Route 53 Explainer Video */}
+        <div className="bg-[#fafafa] dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[8px] p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-bold text-[#16191f] dark:text-white">
+                Video: What is Amazon Route 53?
+              </h3>
+              <p className="text-xs text-[#545b64] dark:text-[#aab7b8] mt-0.5">
+                Official AWS overview of cloud DNS resolution, hosted zones, health checks, and routing policies.
+              </p>
+            </div>
+            <a
+              href="https://www.youtube.com/watch?v=R2pQhwkq6zs"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs font-semibold text-[#0972d3] dark:text-[#539fe5] hover:underline"
+            >
+              Watch on YouTube
+            </a>
+          </div>
+          <div className="relative w-full aspect-video rounded-[6px] overflow-hidden border border-[#d5dbdb] dark:border-[#2a3644] bg-[#0f141a]">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/R2pQhwkq6zs"
+              title="Amazon Route 53 Overview Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="absolute inset-0 w-full h-full border-0"
+            />
+          </div>
+        </div>
+
         {/* Interactive 4-Step DNS Resolution Explorer */}
         <div className="bg-[#fafafa] dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[8px] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">

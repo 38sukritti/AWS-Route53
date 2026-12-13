@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface SidebarProps {
@@ -16,6 +16,7 @@ interface NavItem {
   label: string;
   href: string;
   badge?: string;
+  external?: boolean;
 }
 
 interface NavGroup {
@@ -76,6 +77,15 @@ const COLLAPSIBLE_GROUPS: NavGroup[] = [
   },
 ];
 
+const BOTTOM_ITEMS: NavItem[] = [
+  { label: "DNS Firewall", href: "/dns-firewall", external: true },
+  {
+    label: "Application Recovery Controller",
+    href: "/application-recovery-controller",
+    external: true,
+  },
+];
+
 export function Sidebar({ isOpen, onCollapse, onCloseMobile }: SidebarProps) {
   const pathname = usePathname();
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
@@ -112,11 +122,14 @@ export function Sidebar({ isOpen, onCollapse, onCloseMobile }: SidebarProps) {
               : "text-[#16191f] dark:text-[#d5dbdb] hover:text-[#0972d3] dark:hover:text-[#539fe5] font-normal"
           )}
         >
-          <span className="truncate">{item.label}</span>
+          <span className="leading-snug">{item.label}</span>
           {item.badge && (
             <span className="text-[11px] font-medium text-[#0972d3] dark:text-[#539fe5] shrink-0">
               {item.badge}
             </span>
+          )}
+          {item.external && (
+            <ExternalLink className="h-3.5 w-3.5 text-[#545b64] dark:text-[#aab7b8] shrink-0 ml-1" />
           )}
         </Link>
       </li>
@@ -183,6 +196,9 @@ export function Sidebar({ isOpen, onCollapse, onCloseMobile }: SidebarProps) {
                   </div>
                 );
               })}
+            </div>
+            <div className="pt-2 border-t border-[#eaeded] dark:border-[#2a3644]">
+              <ul className="space-y-0.5">{BOTTOM_ITEMS.map((item) => renderLink(item))}</ul>
             </div>
           </nav>
         </div>

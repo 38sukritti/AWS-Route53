@@ -18,6 +18,7 @@ import { DNSRecordDetailsModal } from "@/components/dns-records/DNSRecordDetails
 import { BindImportModal } from "@/components/dns-records/BindImportModal";
 import { useDNSRecords } from "@/hooks/useDNSRecords";
 import { useToast } from "@/context/ToastContext";
+import { recordConsoleAction } from "@/lib/console-recorder";
 import { formatUtcTimestamp } from "@/lib/utils";
 import { ApiError } from "@/services/api";
 import { dnsRecordsService } from "@/services/dns-records.service";
@@ -74,6 +75,15 @@ export default function HostedZoneDetailPage() {
     try {
       if (editingRecord) {
         const updated = await updateRecord(editingRecord.record_id, payload);
+        recordConsoleAction({
+          operation: "ChangeResourceRecordSets",
+          type: "Write",
+          region: zone?.vpc_region || "us-east-1",
+          target: `${updated.record_name} (${updated.record_type})`,
+          cliCommand: `aws route53 change-resource-record-sets --hosted-zone-id /hostedzone/${zoneId} --change-batch '{"Changes":[{"Action":"UPSERT","ResourceRecordSet":{"Name":"${updated.record_name}.","Type":"${updated.record_type}","TTL":${updated.ttl}}}]}'`,
+          sdkSnippet: `await client.send(new ChangeResourceRecordSetsCommand({ HostedZoneId: "${zoneId}", ChangeBatch: { Changes: [{ Action: "UPSERT", ResourceRecordSet: { Name: "${updated.record_name}.", Type: "${updated.record_type}", TTL: ${updated.ttl} } }] } }));`,
+          cfnSnippet: `  Record${updated.record_id.replace(/[^a-zA-Z0-9]/g, "")}:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: "${zoneId}"\n      Name: "${updated.record_name}."\n      Type: "${updated.record_type}"\n      TTL: "${updated.ttl}"`,
+        });
         setIsRecordModalOpen(false);
         setEditingRecord(null);
         showToast({
@@ -83,6 +93,15 @@ export default function HostedZoneDetailPage() {
         });
       } else {
         const created = await createRecord(payload);
+        recordConsoleAction({
+          operation: "ChangeResourceRecordSets",
+          type: "Write",
+          region: zone?.vpc_region || "us-east-1",
+          target: `${created.record_name} (${created.record_type})`,
+          cliCommand: `aws route53 change-resource-record-sets --hosted-zone-id /hostedzone/${zoneId} --change-batch '{"Changes":[{"Action":"CREATE","ResourceRecordSet":{"Name":"${created.record_name}.","Type":"${created.record_type}","TTL":${created.ttl}}}]}'`,
+          sdkSnippet: `await client.send(new ChangeResourceRecordSetsCommand({ HostedZoneId: "${zoneId}", ChangeBatch: { Changes: [{ Action: "CREATE", ResourceRecordSet: { Name: "${created.record_name}.", Type: "${created.record_type}", TTL: ${created.ttl} } }] } }));`,
+          cfnSnippet: `  Record${created.record_id.replace(/[^a-zA-Z0-9]/g, "")}:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: "${zoneId}"\n      Name: "${created.record_name}."\n      Type: "${created.record_type}"\n      TTL: "${created.ttl}"`,
+        });
         setIsRecordModalOpen(false);
         showToast({
           title: "Record created",
@@ -102,6 +121,15 @@ export default function HostedZoneDetailPage() {
     setIsDeletingRecord(true);
     try {
       await deleteRecord(deletingRecord.record_id);
+      recordConsoleAction({
+        operation: "ChangeResourceRecordSets",
+        type: "Write",
+        region: zone?.vpc_region || "us-east-1",
+        target: `DELETE ${deletingRecord.record_name} (${deletingRecord.record_type})`,
+        cliCommand: `aws route53 change-resource-record-sets --hosted-zone-id /hostedzone/${zoneId} --change-batch '{"Changes":[{"Action":"DELETE","ResourceRecordSet":{"Name":"${deletingRecord.record_name}.","Type":"${deletingRecord.record_type}"}}]}'`,
+        sdkSnippet: `await client.send(new ChangeResourceRecordSetsCommand({ HostedZoneId: "${zoneId}", ChangeBatch: { Changes: [{ Action: "DELETE", ResourceRecordSet: { Name: "${deletingRecord.record_name}.", Type: "${deletingRecord.record_type}" } }] } }));`,
+        cfnSnippet: `  # Deleted record ${deletingRecord.record_name} (${deletingRecord.record_type})`,
+      });
       showToast({
         title: "Record deleted",
         message: `${deletingRecord.record_name} (${deletingRecord.record_type}) removed`,

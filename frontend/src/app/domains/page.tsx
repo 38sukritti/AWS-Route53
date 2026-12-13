@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
+  ChevronDown,
   Download,
   Edit3,
   Eye,
@@ -12,6 +13,7 @@ import {
   Lock,
   Plus,
   RefreshCw,
+  RotateCcw,
   Search,
   ShieldCheck,
   Trash2,
@@ -28,6 +30,7 @@ import { Pagination } from "@/components/common/Pagination";
 import { EmptyState } from "@/components/common/EmptyState";
 import { SkeletonTable } from "@/components/common/Loading";
 import { useToast } from "@/context/ToastContext";
+import { recordConsoleAction } from "@/lib/console-recorder";
 import { formatUtcTimestamp } from "@/lib/utils";
 import { isValidDomainName } from "@/lib/validations";
 import { ApiError } from "@/services/api";
@@ -79,6 +82,17 @@ export default function RegisteredDomainsPage() {
 
   const [deletingDomain, setDeletingDomain] = useState<RegisteredDomain | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  // Restore & Transfer-in modals
+  const [transferMenuOpen, setTransferMenuOpen] = useState(false);
+  const [isRestoreOpen, setIsRestoreOpen] = useState(false);
+  const [restoreTargetId, setRestoreTargetId] = useState("");
+  const [isTransferOpen, setIsTransferOpen] = useState(false);
+  const [transferDomainName, setTransferDomainName] = useState("");
+  const [transferAuthCode, setTransferAuthCode] = useState("");
+  const [transferCreateZone, setTransferCreateZone] = useState(true);
+  const [transferError, setTransferError] = useState<string | null>(null);
+  const [isTransferring, setIsTransferring] = useState(false);
 
   const fetchDomains = useCallback(async () => {
     setIsLoading(true);
@@ -134,6 +148,15 @@ export default function RegisteredDomainsPage() {
         contact_email: regEmail.trim(),
         create_hosted_zone: regCreateZone,
       });
+      recordConsoleAction({
+        operation: "RegisterDomain",
+        type: "Write",
+        region: "us-east-1",
+        target: created.domain_name,
+        cliCommand: `aws route53domains register-domain --domain-name ${created.domain_name} --duration-in-years ${regYears}`,
+        sdkSnippet: `await domainsClient.send(new RegisterDomainCommand({ DomainName: "${created.domain_name}", DurationInYears: ${regYears} }));`,
+        cfnSnippet: `  RegisteredDomain${created.domain_id.replace(/[^a-zA-Z0-9]/g, "")}:\n    Type: AWS::Route53::HostedZone\n    Properties:\n      Name: "${created.domain_name}."`,
+      });
       setIsRegisterOpen(false);
       setNewDomainName("");
       await fetchDomains();
@@ -183,6 +206,15 @@ export default function RegisteredDomainsPage() {
     setIsDeleting(true);
     try {
       await domainsService.remove(deletingDomain.domain_id);
+      recordConsoleAction({
+        operation: "DeleteDomain",
+        type: "Write",
+        region: "us-east-1",
+        target: deletingDomain.domain_name,
+        cliCommand: `aws route53domains delete-domain --domain-name ${deletingDomain.domain_name}`,
+        sdkSnippet: `await domainsClient.send(new DeleteDomainCommand({ DomainName: "${deletingDomain.domain_name}" }));`,
+        cfnSnippet: `# Deleted domain ${deletingDomain.domain_name}`,
+      });
       setDeletingDomain(null);
       setSelectedId(null);
       await fetchDomains();
@@ -299,6 +331,54 @@ export default function RegisteredDomainsPage() {
               <Button
                 variant="secondary"
                 size="md"
+                onClick={() => {
+                  setRestoreTargetId(selectedDomain?.domain_id || items[0]?.domain_id || "");
+                  setIsRestoreOpen(true);
+                }}
+                leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+              >
+                Restore domain
+              </Button>
+              <div className="relative">
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={() => setTransferMenuOpen((prev) => !prev)}
+                  className="!bg-[#16191f] !text-white !border-[#16191f] hover:!bg-[#232f3e] dark:!bg-[#232f3e] dark:!border-[#414d5c]"
+                >
+                  <span>Transfer in</span>
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </Button>
+                {transferMenuOpen && (
+                  <div className="absolute right-0 mt-1 w-48 bg-white dark:bg-[#161d26] border border-[#879596] dark:border-[#414d5c] rounded-[4px] shadow-lg z-30 py-1 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTransferMenuOpen(false);
+                        setTransferError(null);
+                        setIsTransferOpen(true);
+                      }}
+                      className="w-full text-left px-3 py-1.5 hover:bg-[#f2f8fd] dark:hover:bg-[#232f3e]"
+                    >
+                      Transfer single domain
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTransferMenuOpen(false);
+                        setTransferError(null);
+                        setIsTransferOpen(true);
+                      }}
+                      className="w-full text-left px-3 py-1.5 hover:bg-[#f2f8fd] dark:hover:bg-[#232f3e]"
+                    >
+                      Transfer domain with auth code
+                    </button>
+                  </div>
+                )}
+              </div>
+              <Button
+                variant="secondary"
+                size="md"
                 onClick={fetchDomains}
                 leftIcon={<RefreshCw className="h-3.5 w-3.5" />}
                 aria-label="Refresh domains"
@@ -339,8 +419,9 @@ export default function RegisteredDomainsPage() {
                   setIsRegisterOpen(true);
                 }}
                 leftIcon={<Plus className="h-3.5 w-3.5" />}
+                className="!bg-[#16191f] hover:!bg-[#232f3e] !text-white dark:!bg-[#ff9900] dark:hover:!bg-[#ec7211] dark:!text-[#16191f] border-0"
               >
-                Register domain
+                Register domains
               </Button>
             </div>
           </div>
@@ -766,6 +847,178 @@ export default function RegisteredDomainsPage() {
             </div>
           </div>
         )}
+      </Modal>
+
+      {/* Restore Domain Modal */}
+      <Modal
+        isOpen={isRestoreOpen}
+        onClose={() => setIsRestoreOpen(false)}
+        title="Restore or renew domain"
+        subtitle="Select an existing registered domain to extend its expiration term by 1 year"
+        maxWidthClass="max-w-md"
+      >
+        {items.length === 0 ? (
+          <div className="space-y-3 text-xs text-[#545b64] dark:text-[#aab7b8]">
+            <p>You do not have any registered domains yet. Register or transfer a domain first.</p>
+            <div className="flex justify-end gap-2">
+              <Button variant="secondary" onClick={() => setIsRestoreOpen(false)}>
+                Close
+              </Button>
+              <Button
+                onClick={() => {
+                  setIsRestoreOpen(false);
+                  setIsRegisterOpen(true);
+                }}
+              >
+                Register domains
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div>
+              <label htmlFor="restore-dom-select" className="block text-xs font-semibold mb-1">
+                Domain to restore / renew
+              </label>
+              <select
+                id="restore-dom-select"
+                value={restoreTargetId}
+                onChange={(e) => setRestoreTargetId(e.target.value)}
+                className="w-full h-8 px-2.5 text-xs bg-white dark:bg-[#0f141a] border border-[#879596] dark:border-[#414d5c] rounded-[4px]"
+              >
+                {items.map((dom) => (
+                  <option key={dom.domain_id} value={dom.domain_id}>
+                    {dom.domain_name} (Expires {formatUtcTimestamp(dom.expires_at)})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button variant="secondary" onClick={() => setIsRestoreOpen(false)}>
+                Cancel
+              </Button>
+              <Button
+                onClick={async () => {
+                  if (!restoreTargetId) return;
+                  try {
+                    const updated = await domainsService.update(restoreTargetId, {
+                      auto_renew: true,
+                      extend_years: 1,
+                    });
+                    setIsRestoreOpen(false);
+                    await fetchDomains();
+                    showToast({
+                      title: "Domain restored",
+                      message: `Extended ${updated.domain_name} expiration by 1 year`,
+                      variant: "success",
+                    });
+                  } catch (err) {
+                    const msg = err instanceof ApiError ? err.message : "Could not restore domain";
+                    showToast({ title: "Restore failed", message: msg, variant: "error" });
+                  }
+                }}
+              >
+                Extend 1 year
+              </Button>
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      {/* Transfer In Modal */}
+      <Modal
+        isOpen={isTransferOpen}
+        onClose={() => setIsTransferOpen(false)}
+        title="Transfer domain in"
+        subtitle="Transfer an external domain name into your Route 53 Registered Domains"
+        maxWidthClass="max-w-md"
+      >
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const cleaned = transferDomainName.trim().toLowerCase().replace(/\.+$/, "");
+            if (!cleaned || !isValidDomainName(cleaned)) {
+              setTransferError("Enter a valid domain name to transfer in.");
+              return;
+            }
+            if (!transferAuthCode.trim()) {
+              setTransferError("Enter the authorization code from the current registrar.");
+              return;
+            }
+            setTransferError(null);
+            setIsTransferring(true);
+            try {
+              const created = await domainsService.create({
+                domain_name: cleaned,
+                registration_years: 1,
+                auto_renew: true,
+                transfer_lock: true,
+                privacy_protection: true,
+                contact_email: "",
+                create_hosted_zone: transferCreateZone,
+              });
+              recordConsoleAction({
+                operation: "TransferDomain",
+                type: "Write",
+                region: "us-east-1",
+                target: created.domain_name,
+                cliCommand: `aws route53domains transfer-domain --domain-name ${created.domain_name} --duration-in-years 1`,
+                sdkSnippet: `await domainsClient.send(new TransferDomainCommand({ DomainName: "${created.domain_name}", DurationInYears: 1 }));`,
+                cfnSnippet: `# Transferred domain ${created.domain_name}`,
+              });
+              setIsTransferOpen(false);
+              setTransferDomainName("");
+              setTransferAuthCode("");
+              await fetchDomains();
+              showToast({
+                title: "Domain transfer completed",
+                message: `${created.domain_name} added to Registered domains`,
+                variant: "success",
+              });
+            } catch (err) {
+              const msg = err instanceof ApiError ? err.message : "Domain transfer failed";
+              setTransferError(msg);
+            } finally {
+              setIsTransferring(false);
+            }
+          }}
+          className="space-y-4"
+        >
+          {transferError && (
+            <div className="p-2.5 bg-[#fdf3f1] dark:bg-[#2a1212] border border-[#d91515]/40 text-xs text-[#d91515] dark:text-[#ff6b6b] rounded-[4px]">
+              {transferError}
+            </div>
+          )}
+          <Input
+            label="Domain name"
+            placeholder="transfer-example.com"
+            value={transferDomainName}
+            onChange={(e) => setTransferDomainName(e.target.value)}
+          />
+          <Input
+            label="Authorization code (EPP)"
+            placeholder="EPP-AUTH-CODE"
+            value={transferAuthCode}
+            onChange={(e) => setTransferAuthCode(e.target.value)}
+          />
+          <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
+            <input
+              type="checkbox"
+              checked={transferCreateZone}
+              onChange={(e) => setTransferCreateZone(e.target.checked)}
+              className="h-4 w-4 accent-[#0972d3]"
+            />
+            <span>Create Public Hosted Zone automatically</span>
+          </label>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button type="button" variant="secondary" onClick={() => setIsTransferOpen(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" isLoading={isTransferring}>
+              Transfer domain
+            </Button>
+          </div>
+        </form>
       </Modal>
 
       {/* Delete Confirmation */}

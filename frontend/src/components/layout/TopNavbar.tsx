@@ -74,6 +74,8 @@ const BREADCRUMB_MAP: Record<string, string[]> = {
   "/ip-routing/cidr-collections": ["IP-based routing", "CIDR collections"],
   "/traffic-policies": ["Traffic policies"],
   "/traffic-policies/records": ["Traffic flow", "Policy records"],
+  "/dns-firewall": ["DNS Firewall"],
+  "/application-recovery-controller": ["Application Recovery Controller"],
   "/cloudshell": ["AWS CloudShell"],
 };
 

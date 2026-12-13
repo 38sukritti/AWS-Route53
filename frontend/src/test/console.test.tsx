@@ -13,6 +13,7 @@ import { DNSRecordForm } from "@/components/dns-records/DNSRecordForm";
 import { DNSRecordTable } from "@/components/dns-records/DNSRecordTable";
 import { BindImportModal } from "@/components/dns-records/BindImportModal";
 import { CloudShellWorkspace } from "@/components/layout/CloudShellWorkspace";
+import { ConsoleToCodeDrawer } from "@/components/layout/ConsoleToCodeDrawer";
 import PublicLandingPage from "@/app/page";
 import { HostedZone } from "@/types/hosted-zone";
 import { DnsRecord } from "@/types/dns-record";
@@ -144,6 +145,7 @@ describe("AWS Route 53 Console Components", () => {
     const user = userEvent.setup();
     renderWithProviders(<PublicLandingPage />);
     expect(screen.getByRole("heading", { level: 1, name: /amazon route 53/i })).toBeInTheDocument();
+    expect(screen.getByTitle(/amazon route 53 overview video/i)).toBeInTheDocument();
     expect(screen.getByText(/informational reference pricing/i)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /sign in/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: /create account/i }).length).toBeGreaterThan(0);
@@ -346,5 +348,15 @@ describe("AWS Route 53 Console Components", () => {
     await waitFor(() => {
       expect(screen.getByText("aws route53 list-hosted-zones")).toBeInTheDocument();
     });
+  });
+
+  it("switches ConsoleToCodeDrawer into live Recording in progress state", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<ConsoleToCodeDrawer isOpen={true} onClose={vi.fn()} />);
+
+    expect(screen.getByText(/generate code in 4 simple steps/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /start recording/i }));
+    expect(screen.getByText(/recording in progress/i)).toBeInTheDocument();
+    expect(screen.getByText(/review actions selected/i)).toBeInTheDocument();
   });
 });
