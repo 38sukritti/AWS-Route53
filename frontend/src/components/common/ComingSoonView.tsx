@@ -27,7 +27,7 @@ export function ComingSoonView({
         ]}
       />
 
-      <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] overflow-hidden">
+      <div className="flex-1 flex flex-col bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] overflow-hidden">
         <div className="px-5 sm:px-6 py-4 bg-[#fafafa] dark:bg-[#1c2632] border-b border-[#d5dbdb] dark:border-[#2a3644] flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -66,7 +66,7 @@ export function ComingSoonView({
                   key={item}
                   className="p-3 bg-[#fafafa] dark:bg-[#0f141a] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[4px] flex items-center gap-2"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ec7211] shrink-0" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0972d3] dark:bg-[#539fe5] shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}

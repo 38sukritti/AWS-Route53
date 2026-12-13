@@ -97,8 +97,8 @@ function NoActionsGraphic() {
       <rect x="74" y="61" width="52" height="5" rx="1" fill="#eaeded" />
       <rect x="74" y="70" width="38" height="5" rx="1" fill="#eaeded" />
       <rect x="104" y="79" width="12" height="5" rx="1" fill="#d5dbdb" stroke="#16191f" strokeWidth="1.2" />
-      <rect x="119" y="79" width="12" height="5" rx="1" fill="#ec7211" stroke="#16191f" strokeWidth="1.2" />
-      <polygon points="131,82 145,87 139,90 137,96" fill="#ec7211" stroke="#16191f" strokeWidth="1.4" />
+      <rect x="119" y="79" width="12" height="5" rx="1" fill="#0972d3" stroke="#16191f" strokeWidth="1.2" />
+      <polygon points="131,82 145,87 139,90 137,96" fill="#0972d3" stroke="#16191f" strokeWidth="1.4" />
     </svg>
   );
 }
@@ -287,7 +287,7 @@ export function ConsoleToCodeDrawer({ isOpen, onClose }: ConsoleToCodeDrawerProp
 
           <div className="rounded-[8px] border border-[#d5dbdb] dark:border-[#2a3644] p-4 space-y-3.5 bg-white dark:bg-[#0f141a]">
             <div className="flex items-center gap-1.5 font-bold text-[13px] text-[#16191f] dark:text-white">
-              <Lightbulb className="h-4 w-4 text-[#16191f] dark:text-[#ff9900]" />
+              <Lightbulb className="h-4 w-4 text-[#16191f] dark:text-[#539fe5]" />
               <span>Generate code in 4 simple steps</span>
             </div>
 
@@ -339,7 +339,7 @@ export function ConsoleToCodeDrawer({ isOpen, onClose }: ConsoleToCodeDrawerProp
                   variant: "info",
                 });
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#16191f] hover:bg-[#232f3e] dark:bg-[#ff9900] dark:hover:bg-[#ec7211] text-white dark:text-[#16191f] text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#16191f] hover:bg-[#232f3e] dark:bg-[#0972d3] dark:hover:bg-[#0353a4] text-white text-xs font-bold transition-colors"
             >
               <Video className="h-3.5 w-3.5" />
               <span>Start recording</span>

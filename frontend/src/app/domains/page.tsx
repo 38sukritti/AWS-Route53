@@ -265,7 +265,7 @@ export default function RegisteredDomainsPage() {
         ]}
       />
 
-      <div className="space-y-4">
+      <div className="flex-1 flex flex-col space-y-4">
         {!bannerDismissed && (
           <div className="px-4 py-3 bg-[#f2f8fd] dark:bg-[#132436] border border-[#0972d3]/40 rounded-[6px] flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-start gap-2.5 min-w-0 flex-1">
@@ -302,7 +302,7 @@ export default function RegisteredDomainsPage() {
           </div>
         )}
 
-        <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] overflow-hidden">
+        <div className="flex-1 flex flex-col bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] overflow-hidden">
           <div className="px-4 sm:px-5 py-3.5 border-b border-[#d5dbdb] dark:border-[#2a3644] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <h1 className="text-lg font-bold">
@@ -419,7 +419,7 @@ export default function RegisteredDomainsPage() {
                   setIsRegisterOpen(true);
                 }}
                 leftIcon={<Plus className="h-3.5 w-3.5" />}
-                className="!bg-[#16191f] hover:!bg-[#232f3e] !text-white dark:!bg-[#ff9900] dark:hover:!bg-[#ec7211] dark:!text-[#16191f] border-0"
+                className="!bg-[#16191f] hover:!bg-[#232f3e] !text-white dark:!bg-[#0972d3] dark:hover:!bg-[#0353a4] border-0"
               >
                 Register domains
               </Button>
@@ -447,39 +447,43 @@ export default function RegisteredDomainsPage() {
           </div>
 
           {isLoading ? (
-            <SkeletonTable rows={4} />
+            <div className="flex-1">
+              <SkeletonTable rows={4} />
+            </div>
           ) : error ? (
-            <div className="p-6 text-center">
+            <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
               <p className="text-sm font-semibold text-[#d91515] dark:text-[#ff6b6b]">{error}</p>
               <Button variant="secondary" size="sm" onClick={fetchDomains} className="mt-3">
                 Retry
               </Button>
             </div>
           ) : items.length === 0 ? (
-            <EmptyState
-              title={params.search ? "No matching domains" : "No domains to display"}
-              description={
-                params.search
-                  ? `No registered domains match "${params.search}".`
-                  : "Register your first domain name to configure auto-renew, transfer lock, and an automatic Hosted Zone."
-              }
-              action={
-                params.search ? (
-                  <Button
-                    variant="secondary"
-                    onClick={() => setParams((prev) => ({ ...prev, search: "", page: 1 }))}
-                  >
-                    Clear search
-                  </Button>
-                ) : (
-                  <Button variant="primary" onClick={() => setIsRegisterOpen(true)}>
-                    Register domain
-                  </Button>
-                )
-              }
-            />
+            <div className="flex-1 flex items-center justify-center">
+              <EmptyState
+                title={params.search ? "No matching domains" : "No domains to display"}
+                description={
+                  params.search
+                    ? `No registered domains match "${params.search}".`
+                    : "Register your first domain name to configure auto-renew, transfer lock, and an automatic Hosted Zone."
+                }
+                action={
+                  params.search ? (
+                    <Button
+                      variant="secondary"
+                      onClick={() => setParams((prev) => ({ ...prev, search: "", page: 1 }))}
+                    >
+                      Clear search
+                    </Button>
+                  ) : (
+                    <Button variant="primary" onClick={() => setIsRegisterOpen(true)}>
+                      Register domains
+                    </Button>
+                  )
+                }
+              />
+            </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="flex-1 overflow-x-auto">
               <table className="w-full text-left border-collapse text-[13px]">
                 <thead>
                   <tr className="bg-[#fafafa] dark:bg-[#1c2632] border-b border-[#d5dbdb] dark:border-[#2a3644] text-xs">

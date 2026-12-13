@@ -50,7 +50,7 @@ export function Route53ConsoleCollectionView({
         ]}
       />
 
-      <div className="space-y-4">
+      <div className="flex-1 flex flex-col space-y-4">
         {bannerOpen && (
           <div className="px-4 py-3 bg-[#f2f8fd] dark:bg-[#132436] border border-[#0972d3]/40 rounded-[6px] flex items-start justify-between gap-3 text-xs">
             <div className="flex items-start gap-2.5">
@@ -75,7 +75,7 @@ export function Route53ConsoleCollectionView({
           </div>
         )}
 
-        <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] overflow-hidden">
+        <div className="flex-1 flex flex-col bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] overflow-hidden">
           <div className="px-4 sm:px-5 py-3.5 border-b border-[#d5dbdb] dark:border-[#2a3644] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <h1 className="text-lg font-bold">
@@ -137,7 +137,7 @@ export function Route53ConsoleCollectionView({
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="flex-1 flex flex-col overflow-x-auto">
             <table className="w-full text-left border-collapse text-[13px]">
               <thead>
                 <tr className="bg-[#fafafa] dark:bg-[#1c2632] border-b border-[#d5dbdb] dark:border-[#2a3644] text-xs">
@@ -148,24 +148,20 @@ export function Route53ConsoleCollectionView({
                   ))}
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td colSpan={columns.length} className="px-4 py-12 text-center">
-                    <div className="space-y-2">
-                      <p className="text-sm font-bold text-[#16191f] dark:text-white">{emptyHeading}</p>
-                      <p className="text-xs text-[#545b64] dark:text-[#aab7b8]">
-                        {searchValue ? `No resources match "${searchValue}".` : emptyText}
-                      </p>
-                      <div className="pt-2">
-                        <Button variant="secondary" size="sm" onClick={() => setIsCreateModalOpen(true)}>
-                          {createLabel}
-                        </Button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
             </table>
+            <div className="flex-1 flex items-center justify-center px-4 py-12 text-center">
+              <div className="space-y-2">
+                <p className="text-sm font-bold text-[#16191f] dark:text-white">{emptyHeading}</p>
+                <p className="text-xs text-[#545b64] dark:text-[#aab7b8]">
+                  {searchValue ? `No resources match "${searchValue}".` : emptyText}
+                </p>
+                <div className="pt-2">
+                  <Button variant="secondary" size="sm" onClick={() => setIsCreateModalOpen(true)}>
+                    {createLabel}
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

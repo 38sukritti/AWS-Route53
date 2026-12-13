@@ -201,7 +201,7 @@ export function TopNavbar({
                       svc.active ? "bg-[#f2f8fd] dark:bg-[#1c2632]" : ""
                     }`}
                   >
-                    <Server className="h-4 w-4 text-[#ec7211] shrink-0 mt-0.5" />
+                    <Server className="h-4 w-4 text-[#0972d3] dark:text-[#539fe5] shrink-0 mt-0.5" />
                     <div>
                       <p className="text-[13px] font-semibold text-[#0972d3] dark:text-[#539fe5]">
                         {svc.name}
@@ -254,7 +254,7 @@ export function TopNavbar({
             title="Toggle Dark Mode (Alt+T)"
             className="p-2 text-[#414d5c] dark:text-[#aab7b8] hover:text-[#16191f] dark:hover:text-white hover:bg-[#f2f3f3] dark:hover:bg-[#232f3e] rounded-[4px]"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4 text-[#ff9900]" /> : <Moon className="h-4 w-4" />}
+            {theme === "dark" ? <Sun className="h-4 w-4 text-[#539fe5]" /> : <Moon className="h-4 w-4" />}
           </button>
 
           {/* Notifications */}
@@ -350,11 +350,11 @@ export function TopNavbar({
                   >
                     {theme === "dark" ? (
                       <>
-                        <Moon className="h-3 w-3 text-[#ff9900]" /> Dark
+                        <Moon className="h-3 w-3 text-[#539fe5]" /> Dark
                       </>
                     ) : (
                       <>
-                        <Sun className="h-3 w-3 text-[#ec7211]" /> Light
+                        <Sun className="h-3 w-3 text-[#0972d3]" /> Light
                       </>
                     )}
                   </button>

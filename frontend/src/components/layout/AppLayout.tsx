@@ -81,8 +81,8 @@ export function AppLayout({
           }}
         />
 
-        <main className="flex-1 min-w-0 h-full overflow-y-auto">
-          <div className={fullBleed ? "w-full pb-8" : "p-4 sm:p-6 max-w-[1440px] w-full mx-auto pb-10"}>
+        <main className="flex-1 min-w-0 h-full overflow-y-auto flex flex-col">
+          <div className={fullBleed ? "w-full min-h-full flex-1 flex flex-col pb-8" : "p-4 sm:p-6 w-full min-h-full flex-1 flex flex-col pb-6"}>
             {children}
           </div>
         </main>

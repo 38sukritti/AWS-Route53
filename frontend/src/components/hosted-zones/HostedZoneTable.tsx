@@ -325,7 +325,7 @@ export function HostedZoneTable({
     selectedIds.length === 1 ? items.find((z) => z.zone_id === selectedIds[0]) || null : null;
 
   return (
-    <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[8px] overflow-hidden">
+    <div className="flex-1 flex flex-col bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[8px] overflow-hidden">
       {/* AWS Cloudscape Collection Header matching real Route 53 Hosted Zones */}
       <div className="px-4 sm:px-5 py-3.5 border-b border-[#eaeded] dark:border-[#2a3644] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-baseline gap-2">
@@ -464,39 +464,43 @@ export function HostedZoneTable({
       </div>
 
       {isLoading ? (
-        <SkeletonTable rows={5} />
+        <div className="flex-1">
+          <SkeletonTable rows={5} />
+        </div>
       ) : error ? (
-        <div className="p-6 text-center">
+        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
           <p className="text-sm font-semibold text-[#d91515] dark:text-[#ff6b6b]">{error}</p>
           <Button variant="secondary" size="sm" onClick={onRefresh} className="mt-3">
             Retry
           </Button>
         </div>
       ) : items.length === 0 ? (
-        <EmptyState
-          title={params.search || params.zone_type ? "No matching hosted zones" : "No hosted zones"}
-          description={
-            params.search || params.zone_type
-              ? "Try adjusting your search filter or zone type filter."
-              : "A hosted zone contains records that define how you want to route traffic for a domain."
-          }
-          action={
-            params.search || params.zone_type ? (
-              <Button
-                variant="secondary"
-                onClick={() => onUpdateParams({ search: "", zone_type: "", page: 1 })}
-              >
-                Clear filters
-              </Button>
-            ) : (
-              <Button variant="primary" onClick={onCreateClick}>
-                Create hosted zone
-              </Button>
-            )
-          }
-        />
+        <div className="flex-1 flex items-center justify-center">
+          <EmptyState
+            title={params.search || params.zone_type ? "No matching hosted zones" : "No hosted zones"}
+            description={
+              params.search || params.zone_type
+                ? "Try adjusting your search filter or zone type filter."
+                : "A hosted zone contains records that define how you want to route traffic for a domain."
+            }
+            action={
+              params.search || params.zone_type ? (
+                <Button
+                  variant="secondary"
+                  onClick={() => onUpdateParams({ search: "", zone_type: "", page: 1 })}
+                >
+                  Clear filters
+                </Button>
+              ) : (
+                <Button variant="primary" onClick={onCreateClick}>
+                  Create hosted zone
+                </Button>
+              )
+            }
+          />
+        </div>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="flex-1 overflow-x-auto">
           <table className="w-full text-left border-collapse text-[13px]">
             <thead>
               {table.getHeaderGroups().map((headerGroup) => (

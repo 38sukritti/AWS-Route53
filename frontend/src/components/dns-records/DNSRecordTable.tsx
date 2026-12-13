@@ -438,7 +438,7 @@ export function DNSRecordTable({
   };
 
   return (
-    <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] overflow-hidden">
+    <div className="flex-1 flex flex-col bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] overflow-hidden">
       {/* AWS Route 53 Header & Toolbar */}
       <div className="px-4 py-3 border-b border-[#d5dbdb] dark:border-[#2a3644] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -620,42 +620,46 @@ export function DNSRecordTable({
       </div>
 
       {isLoading ? (
-        <SkeletonTable rows={5} />
+        <div className="flex-1">
+          <SkeletonTable rows={5} />
+        </div>
       ) : error ? (
-        <div className="p-6 text-center">
+        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
           <p className="text-sm font-semibold text-[#d91515] dark:text-[#ff6b6b]">{error}</p>
           <Button variant="secondary" size="sm" onClick={onRefresh} className="mt-3">
             Retry
           </Button>
         </div>
       ) : items.length === 0 ? (
-        <EmptyState
-          title={hasActiveFilters ? "No matching records" : "No DNS records"}
-          description={
-            hasActiveFilters
-              ? "Try clearing your record search, record type, or routing policy filter."
-              : "Create DNS records (A, AAAA, CNAME, TXT, MX, NS, PTR, SRV, CAA, SOA) or import a BIND zone file."
-          }
-          action={
-            hasActiveFilters ? (
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setSearchDraft("");
-                  onUpdateParams({ search: "", record_type: "", routing_policy: "", page: 1 });
-                }}
-              >
-                Clear filters
-              </Button>
-            ) : (
-              <Button variant="primary" onClick={onCreateClick}>
-                Create record
-              </Button>
-            )
-          }
-        />
+        <div className="flex-1 flex items-center justify-center">
+          <EmptyState
+            title={hasActiveFilters ? "No matching records" : "No DNS records"}
+            description={
+              hasActiveFilters
+                ? "Try clearing your record search, record type, or routing policy filter."
+                : "Create DNS records (A, AAAA, CNAME, TXT, MX, NS, PTR, SRV, CAA, SOA) or import a BIND zone file."
+            }
+            action={
+              hasActiveFilters ? (
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setSearchDraft("");
+                    onUpdateParams({ search: "", record_type: "", routing_policy: "", page: 1 });
+                  }}
+                >
+                  Clear filters
+                </Button>
+              ) : (
+                <Button variant="primary" onClick={onCreateClick}>
+                  Create record
+                </Button>
+              )
+            }
+          />
+        </div>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="flex-1 overflow-x-auto">
           <table className="w-full text-left border-collapse text-[13px]">
             <thead>
               {table.getHeaderGroups().map((headerGroup) => (

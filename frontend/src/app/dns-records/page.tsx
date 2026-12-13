@@ -56,7 +56,7 @@ export default function DnsRecordsIndexPage() {
         </Link>
       </div>
 
-      <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] overflow-hidden">
+      <div className="flex-1 flex flex-col bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[6px] overflow-hidden">
         {isLoading ? (
           <LoadingState label="Loading your hosted zones..." />
         ) : error ? (

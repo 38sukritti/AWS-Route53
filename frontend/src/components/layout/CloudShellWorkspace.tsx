@@ -302,7 +302,7 @@ export function CloudShellWorkspace({ mode, onCloseDrawer }: CloudShellWorkspace
       {/* Top CloudShell header bar matching AWS CloudShell screenshot */}
       <div className="px-3.5 py-2 bg-[#161d26] text-white border-b border-[#2a3644] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <Terminal className="h-4 w-4 text-[#ff9900] shrink-0" />
+          <Terminal className="h-4 w-4 text-[#539fe5] shrink-0" />
           <span className="text-sm font-bold tracking-tight">CloudShell</span>
           <span className="text-[11px] text-[#8d99a7] font-mono hidden sm:inline">
             Route 53 CLI
@@ -486,7 +486,7 @@ export function CloudShellWorkspace({ mode, onCloseDrawer }: CloudShellWorkspace
         {activeTab.entries.map((entry) => (
           <div key={entry.id} className="space-y-1">
             <div className="flex items-center gap-1.5">
-              <span className="text-[#ff9900]">[cloudshell-user@{activeTab.region} ~]$</span>
+              <span className="text-[#539fe5]">[cloudshell-user@{activeTab.region} ~]$</span>
               <span className={isLightShell ? "text-[#16191f] font-semibold" : "text-white"}>
                 {entry.command}
               </span>
@@ -519,7 +519,7 @@ export function CloudShellWorkspace({ mode, onCloseDrawer }: CloudShellWorkspace
                 setInput(safePasteBuffer.split(/\r?\n/)[0]);
                 setSafePasteBuffer(null);
               }}
-              className="px-2 py-0.5 rounded bg-[#ff9900] text-[#16191f] font-semibold"
+              className="px-2 py-0.5 rounded bg-[#0972d3] text-white font-semibold"
             >
               Paste line
             </button>
@@ -541,7 +541,7 @@ export function CloudShellWorkspace({ mode, onCloseDrawer }: CloudShellWorkspace
           isLightShell ? "bg-[#f8f9fa] border-[#d5dbdb]" : "bg-[#161d26] border-[#2a3644]"
         }`}
       >
-        <span className="font-mono text-xs text-[#ff9900] font-bold">$</span>
+        <span className="font-mono text-xs text-[#539fe5] font-bold">$</span>
         <input
           type="text"
           value={input}
@@ -564,7 +564,7 @@ export function CloudShellWorkspace({ mode, onCloseDrawer }: CloudShellWorkspace
         <button
           type="submit"
           disabled={isRunning}
-          className="inline-flex items-center gap-1 px-3 py-1 rounded-[4px] bg-[#ff9900] hover:bg-[#ec7211] text-[#16191f] text-xs font-bold disabled:opacity-60 transition-colors"
+          className="inline-flex items-center gap-1 px-3 py-1 rounded-[4px] bg-[#0972d3] hover:bg-[#0353a4] text-white text-xs font-bold disabled:opacity-60 transition-colors"
         >
           <Play className="h-3 w-3" />
           <span>{isRunning ? "Running..." : "Run"}</span>

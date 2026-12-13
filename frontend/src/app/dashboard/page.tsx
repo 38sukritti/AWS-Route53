@@ -372,7 +372,7 @@ export default function DashboardPage() {
               <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[8px] p-4">
                 <div className="flex items-center justify-between text-xs text-[#545b64] dark:text-[#aab7b8] mb-1">
                   <span>Total DNS records</span>
-                  <Database className="h-4 w-4 text-[#ec7211]" />
+                  <Database className="h-4 w-4 text-[#0972d3] dark:text-[#539fe5]" />
                 </div>
                 <p className="text-2xl font-bold">{stats.total_dns_records}</p>
                 <Link
@@ -478,7 +478,7 @@ export default function DashboardPage() {
                     </div>
                     <div className="p-4 bg-[#fafafa] dark:bg-[#0f141a] border border-[#eaeded] dark:border-[#2a3644] rounded-[6px] space-y-1.5">
                       <div className="flex items-center gap-2 font-bold">
-                        <Network className="h-4 w-4 text-[#ec7211]" />
+                        <Network className="h-4 w-4 text-[#0972d3] dark:text-[#539fe5]" />
                         <span>2. DNS Records</span>
                       </div>
                       <p className="text-[#545b64] dark:text-[#aab7b8] leading-relaxed">
@@ -560,7 +560,7 @@ export default function DashboardPage() {
                 <div className="bg-white dark:bg-[#161d26] border border-[#d5dbdb] dark:border-[#2a3644] rounded-[8px] overflow-hidden">
                   <div className="px-5 py-3.5 bg-[#fafafa] dark:bg-[#1c2632] border-b border-[#d5dbdb] dark:border-[#2a3644] flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Activity className="h-4 w-4 text-[#ec7211]" />
+                      <Activity className="h-4 w-4 text-[#0972d3] dark:text-[#539fe5]" />
                       <h2 className="text-sm font-bold">Notifications &amp; recent activity</h2>
                     </div>
                   </div>
