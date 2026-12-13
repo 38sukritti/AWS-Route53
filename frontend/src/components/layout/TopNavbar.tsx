@@ -31,8 +31,10 @@ import { useToast } from "@/context/ToastContext";
 
 interface TopNavbarProps {
   isSidebarOpen?: boolean;
+  isConsoleToCodeOpen?: boolean;
   onToggleSidebar: () => void;
   onToggleCloudShell: () => void;
+  onToggleConsoleToCode?: () => void;
   onOpenShortcuts: () => void;
 }
 
@@ -77,8 +79,10 @@ const BREADCRUMB_MAP: Record<string, string[]> = {
 
 export function TopNavbar({
   isSidebarOpen = true,
+  isConsoleToCodeOpen = false,
   onToggleSidebar,
   onToggleCloudShell,
+  onToggleConsoleToCode,
   onOpenShortcuts,
 }: TopNavbarProps) {
   const { user, logout } = useAuthContext();
@@ -433,7 +437,7 @@ export function TopNavbar({
                   </span>
                 </div>
                 <div className="text-[10px] text-[#545b64] dark:text-[#aab7b8] font-medium">
-                  root
+                  {user?.user_type === "iam" ? "IAM user" : "root"}
                 </div>
               </div>
               <ChevronDown className="h-3.5 w-3.5 text-[#545b64] dark:text-[#aab7b8]" />
@@ -444,6 +448,9 @@ export function TopNavbar({
                 <div className="p-3 bg-[#fafafa] dark:bg-[#1c2632] border-b border-[#d5dbdb] dark:border-[#2a3644] space-y-1">
                   <p className="font-bold text-[13px]">{user?.username}</p>
                   <p className="text-[#545b64] dark:text-[#aab7b8] truncate">{user?.email}</p>
+                  <p className="text-[11px] font-semibold text-[#0972d3] dark:text-[#539fe5]">
+                    {user?.user_type === "iam" ? "IAM user" : "Root user"}
+                  </p>
                   <div className="flex items-center justify-between pt-1">
                     <span className="text-[#545b64] dark:text-[#aab7b8]">
                       Account ID: {formattedAccountId}
@@ -558,10 +565,14 @@ export function TopNavbar({
           </button>
           <button
             type="button"
-            onClick={onToggleCloudShell}
-            aria-label="Toggle CloudShell drawer"
-            title="Open CloudShell drawer (Alt+C)"
-            className="p-1.5 text-[#414d5c] dark:text-[#aab7b8] hover:text-[#16191f] dark:hover:text-white hover:bg-[#f2f3f3] dark:hover:bg-[#232f3e] rounded-[4px]"
+            onClick={onToggleConsoleToCode || onToggleCloudShell}
+            aria-label="Toggle Console-to-Code drawer"
+            title="Console-to-Code"
+            className={`p-1.5 rounded-[4px] transition-colors ${
+              isConsoleToCodeOpen
+                ? "bg-[#0972d3] text-white hover:bg-[#0353a4]"
+                : "text-[#414d5c] dark:text-[#aab7b8] hover:text-[#16191f] dark:hover:text-white hover:bg-[#f2f3f3] dark:hover:bg-[#232f3e]"
+            }`}
           >
             <PanelRight className="h-4 w-4" />
           </button>

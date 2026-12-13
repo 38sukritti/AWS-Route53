@@ -134,7 +134,7 @@ ArcFront/
 ## 6. Database Schema & Relationships
 
 ### Tables
-- **`users`**: `id` (PK), `username` (unique, indexed), `email` (unique, indexed), `hashed_password` (Argon2), `aws_account_id`, `is_active`, `created_at`, `updated_at`.
+- **`users`**: `id` (PK), `username` (unique, indexed), `email` (unique, indexed), `hashed_password` (Argon2), `aws_account_id`, `user_type` (`root`/`iam`, indexed), `is_active`, `created_at`, `updated_at`.
 - **`user_sessions`**: `id` (PK), `jti` (unique, indexed), `user_id` (FK -> `users.id` ON DELETE CASCADE), `remember_me`, `is_revoked`, `expires_at`, `created_at`.
 - **`hosted_zones`**: `id` (PK), `zone_id` (unique, indexed, e.g. `Z0...`), `user_id` (FK -> `users.id` ON DELETE CASCADE), `domain_name` (indexed), `description`, `zone_type` (`PUBLIC`/`PRIVATE`), `vpc_id`, `vpc_region`, `created_at`, `updated_at`. Unique constraint on `(user_id, domain_name)`.
 - **`dns_records`**: `id` (PK), `record_id` (unique, indexed, e.g. `rec_...`), `hosted_zone_id` (FK -> `hosted_zones.id` ON DELETE CASCADE), `record_name` (indexed), `record_type` (indexed), `ttl`, `record_values` (JSON array), `routing_policy`, `differentiator`, `is_alias`, `alias_target`, `health_check_id`, `evaluate_target_health`, `is_protected`, `is_system`, `created_at`, `updated_at`. Unique constraint on `(hosted_zone_id, record_name, record_type)`.

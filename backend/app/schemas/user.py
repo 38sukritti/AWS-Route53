@@ -10,6 +10,7 @@ class UserRead(BaseModel):
     username: str
     email: str
     aws_account_id: str
+    user_type: str = "root"
     is_active: bool
     created_at: datetime
     updated_at: datetime

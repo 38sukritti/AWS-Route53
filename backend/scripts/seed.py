@@ -83,6 +83,7 @@ def seed_database() -> None:
                 email=settings.SEED_DEMO_EMAIL,
                 hashed_password=hash_password(settings.SEED_DEMO_PASSWORD),
                 aws_account_id="482910384712",
+                user_type="root",
                 is_active=True,
             )
             db.add(demo_user)
@@ -274,6 +275,7 @@ def seed_database() -> None:
                 email="devops@route53console.local",
                 hashed_password=hash_password("DevOps!Route53#2026"),
                 aws_account_id="910283746501",
+                user_type="iam",
                 is_active=True,
             )
             db.add(second_user)

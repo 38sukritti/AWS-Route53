@@ -59,6 +59,7 @@ export const loginSchema = z.object({
     .string()
     .min(1, "Password is required")
     .max(255, "Password must be under 255 characters"),
+  user_type: z.enum(["root", "iam"]).default("root"),
   remember_me: z.boolean().default(false),
 });
 
@@ -82,6 +83,7 @@ export const registerSchema = z
       .min(8, "Password must be at least 8 characters")
       .max(255, "Password must be under 255 characters"),
     confirm_password: z.string().min(1, "Confirm your password"),
+    user_type: z.enum(["root", "iam"]).default("root"),
     remember_me: z.boolean().default(true),
   })
   .refine((data) => data.password === data.confirm_password, {

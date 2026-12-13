@@ -105,3 +105,46 @@ def test_forgot_password_simulation(client: TestClient):
     res = client.post("/api/auth/forgot-password", json={"email": "alice@example.com"})
     assert res.status_code == 200
     assert "simulated" in res.json()["simulated_notice"].lower()
+
+
+def test_user_type_root_and_iam_persists_and_enforces_login(client: TestClient):
+    iam_reg = client.post(
+        "/api/auth/register",
+        json={
+            "username": "iam_operator",
+            "email": "iam.operator@example.com",
+            "password": "IamPassword!2026",
+            "user_type": "iam",
+            "remember_me": True,
+        },
+    )
+    assert iam_reg.status_code == 201, iam_reg.text
+    assert iam_reg.json()["user"]["user_type"] == "iam"
+
+    me_res = client.get("/api/auth/me")
+    assert me_res.status_code == 200
+    assert me_res.json()["user_type"] == "iam"
+
+    # Logging in with wrong user_type is rejected
+    wrong_type = client.post(
+        "/api/auth/login",
+        json={
+            "identifier": "iam.operator@example.com",
+            "password": "IamPassword!2026",
+            "user_type": "root",
+        },
+    )
+    assert wrong_type.status_code == 401
+    assert "iam user" in wrong_type.json()["detail"].lower()
+
+    # Logging in with matching user_type succeeds
+    right_type = client.post(
+        "/api/auth/login",
+        json={
+            "identifier": "iam.operator@example.com",
+            "password": "IamPassword!2026",
+            "user_type": "iam",
+        },
+    )
+    assert right_type.status_code == 200
+    assert right_type.json()["user"]["user_type"] == "iam"

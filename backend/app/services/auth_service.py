@@ -50,6 +50,10 @@ class AuthService:
         if not user or not verify_password(payload.password, user.hashed_password):
             raise UnauthorizedError("Invalid email/username or password")
 
+        if payload.user_type and user.user_type != payload.user_type:
+            expected_label = "Root user" if user.user_type == "root" else "IAM user"
+            raise UnauthorizedError(f"This account is registered as {expected_label}. Select '{expected_label}' to sign in.")
+
         if not user.is_active:
             raise UnauthorizedError("User account is disabled")
 
@@ -70,6 +74,7 @@ class AuthService:
             email=payload.email,
             hashed_password=hash_password(payload.password),
             aws_account_id=aws_account_id,
+            user_type=payload.user_type,
             is_active=True,
         )
         self.db.add(user)

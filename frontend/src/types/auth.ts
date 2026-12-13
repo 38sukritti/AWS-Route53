@@ -1,8 +1,11 @@
+export type AwsUserType = "root" | "iam";
+
 export interface User {
   id: number;
   username: string;
   email: string;
   aws_account_id: string;
+  user_type?: AwsUserType;
   is_active: boolean;
   created_at: string;
   updated_at: string;
@@ -11,6 +14,7 @@ export interface User {
 export interface LoginPayload {
   identifier: string;
   password: string;
+  user_type?: AwsUserType;
   remember_me: boolean;
 }
 
@@ -18,6 +22,7 @@ export interface RegisterPayload {
   username: string;
   email: string;
   password: string;
+  user_type?: AwsUserType;
   remember_me: boolean;
 }
 

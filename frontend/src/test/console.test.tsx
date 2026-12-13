@@ -12,6 +12,7 @@ import { HostedZoneTable } from "@/components/hosted-zones/HostedZoneTable";
 import { DNSRecordForm } from "@/components/dns-records/DNSRecordForm";
 import { DNSRecordTable } from "@/components/dns-records/DNSRecordTable";
 import { BindImportModal } from "@/components/dns-records/BindImportModal";
+import { CloudShellWorkspace } from "@/components/layout/CloudShellWorkspace";
 import PublicLandingPage from "@/app/page";
 import { HostedZone } from "@/types/hosted-zone";
 import { DnsRecord } from "@/types/dns-record";
@@ -323,5 +324,27 @@ describe("AWS Route 53 Console Components", () => {
     expect(screen.getByText(/import bind zone file/i)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /delete hosted zone/i }));
     expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+
+  it("supports CloudShell default Run command, multiple tabs, and Preferences modal", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<CloudShellWorkspace mode="drawer" onCloseDrawer={vi.fn()} />);
+
+    // Open Preferences modal and change font size
+    await user.click(screen.getByRole("button", { name: /cloudshell preferences/i }));
+    expect(screen.getByRole("dialog", { name: /cloudshell preferences/i })).toBeInTheDocument();
+    await user.click(screen.getByLabelText("Large"));
+    await user.click(screen.getByRole("button", { name: /confirm/i }));
+    expect(screen.queryByRole("dialog", { name: /cloudshell preferences/i })).not.toBeInTheDocument();
+
+    // Add a second region tab
+    await user.click(screen.getByRole("button", { name: /open new cloudshell tab/i }));
+    expect(screen.getByText("us-west-2")).toBeInTheDocument();
+
+    // Run button with empty input executes default command (`aws route53 list-hosted-zones`)
+    await user.click(screen.getByRole("button", { name: /^run$/i }));
+    await waitFor(() => {
+      expect(screen.getByText("aws route53 list-hosted-zones")).toBeInTheDocument();
+    });
   });
 });
